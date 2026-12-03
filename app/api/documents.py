@@ -4,9 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlmodel import Session, select
 
-from app.db.models import Business, Document, DocumentChunk, SourceType
+from app.db.models import Business, Document, DocumentChunk, SourceType, DocumentStatus
 from app.db.database import get_session
-from app.services.ingestion import chunk_text, extract_text
+from app.services.ingestion import chunk_text, embed_document_chunks, extract_text
 
 router = APIRouter(tags=["documents"])
 
@@ -45,16 +45,19 @@ async def upload_document(
         filename=filename,
         source_type=EXT_TO_SOURCE[ext],
     )
+    db.add(document)
+    db.commit()
+    db.refresh(document)
+
     try:
         text = extract_text(file_bytes, filename)
         if not text:
             raise ValueError("No readable text found in the file")
         chunks = chunk_text(text)
     except ValueError as exc:
+        document.status = DocumentStatus.FAILED
+        db.commit()
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    db.add(document)
-    db.flush()
 
     for index, chunk in enumerate(chunks):
         db.add(
@@ -65,12 +68,17 @@ async def upload_document(
                 chunk_text=chunk,
             )
         )
+    document.status = DocumentStatus.PROCESSED
     db.commit()
     db.refresh(document)
+    ambedded = embed_document_chunks(db, document)
+
     return {
         "document_id": document.id,
         "filename": filename,
         "chunks_created": len(chunks),
+        "chunks_embedded": ambedded,
+        "status": document.status,
     }
 
 
@@ -110,7 +118,34 @@ def list_document_chunks(
             "document_id": document_chunk.document_id,
             "chunk_index": document_chunk.chunk_index,
             "chunk_text": document_chunk.chunk_text,
+            "chunk_embedding": document_chunk.chunk_embedding,
             "created_at": document_chunk.created_at.isoformat() if document_chunk.created_at else None,
         }
         for document_chunk in document_chunks
     ]
+
+
+@router.post("/business/{business_id}/documents/{document_id}/embed")
+def embed_existing_document(
+    business_id: UUID,
+    document_id: UUID,
+    db: SessionDep,
+):
+    document = (
+        db.exec(select(Document)
+        .where(
+            Document.id == document_id,
+            Document.business_id == business_id,        
+        ))
+        .first()
+    
+    )
+    if document is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    embedded = embed_document_chunks(db, document)
+    return {
+        "document_id": str(document.id),
+        "chunks_embedded": embedded,
+        "status": str(document.status),
+    }
