@@ -1,0 +1,42 @@
+[
+    {
+      "question": "What should I learn before LLM fundamentals?",
+      "answerable": true,
+      "expected_keywords": ["python"],
+      "expected_chunk_contains": "LLM Fundamentals"
+    },
+    {
+      "question": "I wanted to build a RAG application using Python FASTAPI.",
+      "answerable": true,
+      "expected_keywords": ["rag", "fastapi"],
+      "expected_chunk_contains": "Retrieval-Augmented Generation"
+    },
+    {
+      "question": "What is RAG and what skills do I need to learn for it?",
+      "answerable": true,
+      "expected_keywords": ["embeddings", "chunking"],
+      "expected_chunk_contains": "Embeddings"
+    },
+    {
+      "question": "What do I learn in the FastAPI foundations stage?",
+      "answerable": true,
+      "expected_keywords": ["http", "routes"],
+      "expected_chunk_contains": "FastAPI Foundations"
+    },
+    {
+      "question": "How much days are required to learn the complete RAG end to end?",
+      "answerable": false
+    },
+    {
+      "question": "Do you have any idea about n8n Nod which is new opensource project by n8n team?",
+      "answerable": false
+    },
+    {
+      "question": "What is the refund policy and delivery charges?",
+      "answerable": false
+    },
+    {
+      "question": "Who wrote this roadmap and what is their salary?",
+      "answerable": false
+    }
+  ]

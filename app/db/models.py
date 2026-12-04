@@ -75,21 +75,22 @@ class DocumentChunk (BaseModel, table=True):
     chunk_text: str
     chunk_embedding: list[float] | None = Field(default=None, sa_type=Vector(EMBEDDING_DIM))
 
-class Converstation (BaseModel, table=True):
+class Conversation (BaseModel, table=True):
     business_id: UUID = Field(foreign_key="business.id")
     customer_ref: str | None = Field(nullable=True)
 
 
 class Message (BaseModel, table=True):
-    conversation_id: UUID = Field(foreign_key="converstation.id")
+    conversation_id: UUID = Field(foreign_key="conversation.id")
     role: MessageRole = Field(
         default=MessageRole.USER,
         sa_type=_pg_enum(MessageRole, "messagerole"),
     )
     content: str
+    feedback: str | None = Field(nullable=True)
 
 class HandoffTicket (BaseModel, table=True):
-    conversation_id: UUID = Field(foreign_key="converstation.id")
+    conversation_id: UUID = Field(foreign_key="conversation.id")
     business_id: UUID = Field(foreign_key="business.id")
     reason: HandoffReason = Field(
         default=HandoffReason.LOW_CONFIDENCE,
