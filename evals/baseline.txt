@@ -1,0 +1,12 @@
+[1] PASS retrieval_hit=True sim=0.33 Q: What should I learn before LLM fundamentals?
+[2] PASS retrieval_hit=True sim=0.497 Q: I wanted to build a RAG application using Python FASTAPI.
+[3] PASS retrieval_hit=True sim=0.486 Q: What is RAG and what skills do I need to learn for it?
+[4] PASS retrieval_hit=True sim=0.564 Q: What do I learn in the FastAPI foundations stage?
+[5] PASS expected_fallback sim=0.407 Q: How much days are required to learn the complete RAG end to end?
+[6] PASS expected_fallback sim=0.208 Q: Do you have any idea about n8n Nod which is new opensource project by n8n team?
+[7] PASS expected_fallback sim=0.083 Q: What is the refund policy and delivery charges?
+[8] PASS expected_fallback sim=0.33 Q: Who wrote this roadmap and what is their salary?
+
+Retrieval hit rate : 4/4
+Answer pass rate   : 4/4
+Fallback pass rate : 4/4

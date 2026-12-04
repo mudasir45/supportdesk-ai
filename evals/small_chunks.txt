@@ -1,0 +1,18 @@
+[1] FAIL retrieval_hit=True sim=0.427 Q: What should I learn before LLM fundamentals?
+     keywords_ok=False citation=True answer: Before LLM fundamentals, you should learn the following skills: 
+
+- Type hints
+- Calling APIs with httpx
+- Virtual environments and packages
+- Basic a
+[2] PASS retrieval_hit=True sim=0.537 Q: I wanted to build a RAG application using Python FASTAPI.
+[3] PASS retrieval_hit=True sim=0.5 Q: What is RAG and what skills do I need to learn for it?
+[4] PASS retrieval_hit=True sim=0.69 Q: What do I learn in the FastAPI foundations stage?
+[5] PASS expected_fallback sim=0.426 Q: How much days are required to learn the complete RAG end to end?
+[6] PASS expected_fallback sim=0.256 Q: Do you have any idea about n8n Nod which is new opensource project by n8n team?
+[7] PASS expected_fallback sim=0.081 Q: What is the refund policy and delivery charges?
+[8] PASS expected_fallback sim=0.342 Q: Who wrote this roadmap and what is their salary?
+
+Retrieval hit rate : 4/4
+Answer pass rate   : 3/4
+Fallback pass rate : 4/4
