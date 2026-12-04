@@ -1,5 +1,6 @@
 from typing import Annotated
 from uuid import UUID
+from pydantic import BaseModel
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlmodel import Session, select
@@ -7,7 +8,7 @@ from sqlmodel import Session, select
 from app.db.models import Business, Document, DocumentChunk, SourceType, DocumentStatus
 from app.db.database import get_session
 from app.services.ingestion import chunk_text, embed_document_chunks, extract_text
-
+from app.services.retrieval import retrieve_chunks
 router = APIRouter(tags=["documents"])
 
 SessionDep = Annotated[Session, Depends(get_session)]
@@ -19,6 +20,10 @@ EXT_TO_SOURCE = {
     ".txt": SourceType.TXT,
     ".md": SourceType.MARKDOWN,
 }
+
+class SearchRequest(BaseModel):
+    question: str
+    top_k: int = 5
 
 
 @router.post("/business/{business_id}/documents")
@@ -149,3 +154,35 @@ def embed_existing_document(
         "chunks_embedded": embedded,
         "status": str(document.status),
     }
+
+@router.post("/business/{business_id}/search")
+def search_chunks(
+    business_id: UUID,
+    request: SearchRequest,
+    db: SessionDep,
+):
+    business = db.get(Business, business_id)
+    if business is None:
+        raise HTTPException(status_code=404, detail="Business not found")
+
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+
+    results = retrieve_chunks(
+        db,
+        business_id=business_id,
+        question=request.question,
+        top_k=request.top_k,
+    )
+
+    return [
+        {
+            "chunk_id": str(result.chunk.id),
+            "document_id": str(result.chunk.document_id),
+            "chunk_index": result.chunk.chunk_index,
+            "chunk_text": result.chunk.chunk_text,
+            "similarity": round(result.similarity, 4),
+            "distance": round(result.distance, 4),
+        }
+        for result in results
+    ]
