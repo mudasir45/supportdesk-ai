@@ -27,6 +27,10 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 
+# Frontend install and build output (the UI image builds from ./ui)
+ui/node_modules
+ui/.next
+
 # OS generated files
 .DS_Store
 Thumbs.db
