@@ -95,7 +95,7 @@ export function BusinessDashboard({ params }: { params: Promise<{ id: string }> 
       </div>
       {tab === "documents" ? <DocumentsPanel businessId={id} /> : null}
       {tab === "tickets" ? <TicketsPanel businessId={id} /> : null}
-      {tab === "embed" ? <EmbedPanel /> : null}
+      {tab === "embed" ? <EmbedPanel businessId={id} /> : null}
     </div>
   );
 }

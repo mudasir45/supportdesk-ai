@@ -8,7 +8,7 @@ From the repository root:
 docker compose up --build -d
 ```
 
-Open http://localhost:3000. Owner pages live under `/businesses`. Customer chat is `/chat`.
+Open http://localhost:3000. Owner pages live under `/businesses`. Customer chat is `/chat`. The Embed tab on a business has the snippet for `/embed/{businessId}`.
 
 ## TODO
 

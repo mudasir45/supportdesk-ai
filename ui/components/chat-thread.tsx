@@ -141,7 +141,7 @@ export function ChatThread({
     <div
       className={
         compact
-          ? "flex h-dvh flex-col bg-surface"
+          ? "flex h-full min-h-0 flex-col bg-surface"
           : "flex min-h-[32rem] flex-col border border-line bg-surface"
       }
     >
@@ -161,13 +161,13 @@ export function ChatThread({
                 <div className="border border-notice-line bg-notice px-3 py-2 text-notice-ink">
                   <p className="font-semibold">Handoff ticket created</p>
                   <p>
-                    This question was passed to a person
                     {turn.ticketId ? (
                       <>
-                        . Ticket <span className="font-mono">{turn.ticketId}</span>
+                        This question was passed to a person. Ticket{" "}
+                        <span className="font-mono">{turn.ticketId}</span>
                       </>
                     ) : (
-                      "."
+                      "This question was passed to a person."
                     )}
                   </p>
                 </div>
