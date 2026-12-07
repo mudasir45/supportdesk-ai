@@ -60,20 +60,30 @@ export type SearchResult = {
   distance: number;
 };
 
+export type ChatMode =
+  | "conversation"
+  | "out_of_scope"
+  | "grounded"
+  | "partial"
+  | "handoff";
+
 export type ChatSource = {
   chunk_id: string;
   document_id: string;
+  filename: string;
   chunk_index: number;
   similarity: number;
 };
 
 export type ChatResponse = {
   answer: string;
+  mode: ChatMode;
   conversation_id: string;
   message_id: string;
   sources: ChatSource[];
   handoff_created: boolean;
   ticket_id: string | null;
+  handoff_reason: string | null;
 };
 
 export type HandoffStatus = "open" | "closed";
@@ -91,7 +101,7 @@ export type ClosedTicket = {
   status: HandoffStatus;
 };
 
-export type FeedbackRating = "up" | "down";
+export type FeedbackRating = "helpful" | "not_helpful";
 
 export type FeedbackResult = {
   message_id: string;

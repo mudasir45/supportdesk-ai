@@ -3,40 +3,72 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlmodel import Session, select
+from sqlmodel import Session, col, select
 
-from app.db.models import Business, Conversation, Message, MessageRole, HandoffTicket, HandoffStatus, HandoffReason
+from app.core.config import settings
 from app.db.database import get_session
-from app.services.chat import generate_answer
-from app.services.retrieval import retrieve_chunks
+from app.db.models import (
+    Business,
+    Conversation,
+    HandoffStatus,
+    HandoffTicket,
+    Message,
+    MessageRole,
+)
+from app.services.rag.observe import chat_event
+from app.services.rag.pipeline import run_turn
+from app.services.rag.schemas import ChatTurn
 
 router = APIRouter(tags=["chat"])
 
-FALLBACK_ANSWER = "I don't have this information in my documents."
-HANDOFF_THRESHOLD = 0.25
-
 SessionDep = Annotated[Session, Depends(get_session)]
 
-class chatRequest(BaseModel):
+
+class ChatRequest(BaseModel):
     question: str
     conversation_id: UUID | None = None
     top_k: int = 5
 
-    
+
+def _recent_history(db: Session, conversation_id: UUID) -> list[ChatTurn]:
+    rows = db.exec(
+        select(Message)
+        .where(Message.conversation_id == conversation_id)
+        .order_by(col(Message.created_at).desc(), col(Message.id).desc())
+        .limit(settings.history_turns)
+    ).all()
+    turns: list[ChatTurn] = []
+    for row in reversed(rows):
+        if row.role == MessageRole.SYSTEM:
+            continue
+        role = "user" if row.role == MessageRole.USER else "assistant"
+        turns.append(ChatTurn(role=role, content=row.content))
+    return turns
+
+
+def _open_ticket(db: Session, conversation_id: UUID) -> HandoffTicket | None:
+    return db.exec(
+        select(HandoffTicket).where(
+            HandoffTicket.conversation_id == conversation_id,
+            HandoffTicket.status == HandoffStatus.OPEN,
+        )
+    ).first()
+
+
 @router.post("/business/{business_id}/chat")
 def chat(
     business_id: UUID,
-    request: chatRequest,
+    request: ChatRequest,
     db: SessionDep,
 ):
     business = db.get(Business, business_id)
     if business is None:
         raise HTTPException(status_code=404, detail="Business not found")
 
-    if not request.question.strip():
+    question = request.question.strip()
+    if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty")
-    
-    # 1. Find or create the conversation
+
     if request.conversation_id is not None:
         conversation = db.get(Conversation, request.conversation_id)
         if conversation is None or conversation.business_id != business_id:
@@ -46,78 +78,76 @@ def chat(
         db.add(conversation)
         db.commit()
         db.refresh(conversation)
-    
-    # 2. Save the customer's message
-    db.add(Message(conversation_id=conversation.id, role=MessageRole.USER, content=request.question))
+
+    history = _recent_history(db, conversation.id)
+    existing_ticket = _open_ticket(db, conversation.id)
+
+    user_message = Message(
+        conversation_id=conversation.id,
+        role=MessageRole.USER,
+        content=question,
+    )
+    db.add(user_message)
     db.commit()
+    db.refresh(user_message)
 
-    # 3. Retrieve this business's closest chunks
-    results = retrieve_chunks(db, business_id=business_id, question=request.question, top_k=request.top_k)
+    result = run_turn(
+        db,
+        business,
+        history,
+        question,
+        request.top_k,
+        has_open_ticket=existing_ticket is not None,
+    )
 
-    # 4. Decide: answer, or fallback + handoff ticket 
-    top_similarity = results[0].similarity if results else 0
-    
-    needs_handoff = False
-    handoff_reason = None
-
-    if not results:
-        answer = FALLBACK_ANSWER
-        needs_handoff = True
-        handoff_reason = HandoffReason.NOT_IN_DOCS
-
-    else:
-        answer = generate_answer(request.question, results)
-        if answer == FALLBACK_ANSWER:
-            needs_handoff = True
-            handoff_reason = HandoffReason.NOT_IN_DOCS
-        elif top_similarity < HANDOFF_THRESHOLD:
-            # The model answered, but ertrieval was so weak we do not trust it. REplace the risky answer with the fallback.
-            answer = FALLBACK_ANSWER
-            needs_handoff = True
-            handoff_reason = HandoffReason.LOW_CONFIDENCE
-
-
-    # 5. Save the assistant's message (keep its id for feedback + response)
     assistant_message = Message(
         conversation_id=conversation.id,
         role=MessageRole.ASSISTANT,
-        content=answer,
+        content=result.answer,
+        trace=result.trace,
     )
     db.add(assistant_message)
     db.commit()
     db.refresh(assistant_message)
 
-    # 6. Create the ticket if needed
-    ticket = None
-    if needs_handoff:
-        ticket = HandoffTicket(
-            conversation_id=conversation.id,
-            business_id=business_id,
-            reason=handoff_reason,
-            status=HandoffStatus.OPEN,
-        )
-        db.add(ticket)
-        db.commit()
-        db.refresh(ticket)
+    ticket: HandoffTicket | None = None
+    created = False
+    if result.mode == "handoff":
+        if result.create_ticket and result.reason is not None and existing_ticket is None:
+            ticket = HandoffTicket(
+                conversation_id=conversation.id,
+                business_id=business_id,
+                reason=result.reason,
+                status=HandoffStatus.OPEN,
+                message_id=user_message.id,
+                question=question,
+                summary=result.summary,
+            )
+            db.add(ticket)
+            db.commit()
+            db.refresh(ticket)
+            created = True
+        else:
+            ticket = existing_ticket
 
-    sources = [] if needs_handoff else [
-            {
-                "chunk_id": str(result.chunk.id),
-                "document_id": str(result.chunk.document_id),
-                "chunk_index": result.chunk.chunk_index,
-                "similarity": round(result.similarity, 4),
-            }
-        for result in results
-    ]
-
-    return {
-        "answer": answer,
+    response = {
+        "answer": result.answer,
+        "mode": result.mode,
         "conversation_id": str(conversation.id),
         "message_id": str(assistant_message.id),
-        "sources": sources,
-        "handoff_created": ticket is not None,
+        "sources": result.sources,
+        "handoff_created": created,
         "ticket_id": str(ticket.id) if ticket else None,
+        "handoff_reason": result.reason.value if result.reason else None,
     }
+    chat_event(
+        result.trace,
+        business_id=str(business_id),
+        conversation_id=response["conversation_id"],
+        message_id=response["message_id"],
+        handoff_created=created,
+    )
+    return response
 
 
 @router.get("/business/{business_id}/handoff-tickets")
@@ -132,7 +162,7 @@ def list_ticket(
             HandoffTicket.business_id == business_id,
             HandoffTicket.status == status,
         )
-        .order_by(HandoffTicket.created_at.desc())
+        .order_by(col(HandoffTicket.created_at).desc())
     ).all()
 
     return [
@@ -145,6 +175,7 @@ def list_ticket(
         }
         for ticket in tickets
     ]
+
 
 @router.patch("/business/{business_id}/handoff-tickets/{ticket_id}/close")
 def close_ticket(
@@ -164,4 +195,3 @@ def close_ticket(
         "ticket_id": str(ticket.id),
         "status": ticket.status,
     }
-

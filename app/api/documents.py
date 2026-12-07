@@ -7,7 +7,7 @@ from sqlmodel import Session, select
 
 from app.db.models import Business, Document, DocumentChunk, SourceType, DocumentStatus
 from app.db.database import get_session
-from app.services.ingestion import chunk_text, embed_document_chunks, extract_text
+from app.services.ingestion import embed_document_chunks, prepare_chunks
 from app.services.retrieval import retrieve_chunks
 router = APIRouter(tags=["documents"])
 
@@ -55,10 +55,9 @@ async def upload_document(
     db.refresh(document)
 
     try:
-        text = extract_text(file_bytes, filename)
-        if not text:
+        chunks = prepare_chunks(file_bytes, filename)
+        if not chunks:
             raise ValueError("No readable text found in the file")
-        chunks = chunk_text(text)
     except ValueError as exc:
         document.status = DocumentStatus.FAILED
         db.commit()
@@ -70,7 +69,9 @@ async def upload_document(
                 document_id=document.id,
                 business_id=business_id,
                 chunk_index=index,
-                chunk_text=chunk,
+                chunk_text=chunk.text,
+                section_path=chunk.section_path,
+                page_number=chunk.page_number,
             )
         )
     document.status = DocumentStatus.PROCESSED

@@ -1,8 +1,10 @@
 from uuid import UUID, uuid4
 from enum import Enum
+from typing import Any
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import Enum as SAEnum
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import SQLModel, Field
 from datetime import UTC, datetime
 
@@ -20,6 +22,10 @@ def _pg_enum(enum_cls: type[Enum], name: str) -> SAEnum:
         values_callable=_enum_values,
     )
 
+
+def _utcnow() -> datetime:
+    return datetime.now(UTC)
+
 class SourceType (str, Enum):
     PDF = "pdf"
     TXT = "txt"
@@ -34,6 +40,10 @@ class HandoffStatus (str, Enum):
     OPEN = "open"
     CLOSED = "closed"
 
+class FeedbackRating(str, Enum):
+    HELPFUL = "helpful"
+    NOT_HELPFUL = "not_helpful"
+
 class MessageRole (str, Enum):
     USER = "user"
     ASSISTANT = "assistant"
@@ -47,13 +57,16 @@ class DocumentStatus (str, Enum):
 
 class BaseModel(SQLModel):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
-    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
-   
+    created_at: datetime = Field(default_factory=_utcnow)
+    updated_at: datetime = Field(
+        default_factory=_utcnow,
+        sa_column_kwargs={"onupdate": _utcnow},
+    )
+
 class Business(BaseModel, table=True):
     name: str
     slug: str = Field(unique=True)
-    description: str | None = Field(unique=True)
+    description: str | None = None
 
 class Document (BaseModel, table=True):
     business_id: UUID = Field(foreign_key="business.id")
@@ -73,6 +86,8 @@ class DocumentChunk (BaseModel, table=True):
     business_id: UUID = Field(foreign_key="business.id")
     chunk_index: int
     chunk_text: str
+    section_path: str | None = None
+    page_number: int | None = None
     chunk_embedding: list[float] | None = Field(default=None, sa_type=Vector(EMBEDDING_DIM))
 
 class Conversation (BaseModel, table=True):
@@ -87,7 +102,11 @@ class Message (BaseModel, table=True):
         sa_type=_pg_enum(MessageRole, "messagerole"),
     )
     content: str
-    feedback: str | None = Field(nullable=True)
+    feedback: FeedbackRating | None = Field(
+        default=None,
+        sa_type=_pg_enum(FeedbackRating, "feedbackrating"),
+    )
+    trace: dict[str, Any] | None = Field(default=None, sa_type=JSONB, nullable=True)
 
 class HandoffTicket (BaseModel, table=True):
     conversation_id: UUID = Field(foreign_key="conversation.id")
@@ -100,3 +119,6 @@ class HandoffTicket (BaseModel, table=True):
         default=HandoffStatus.OPEN,
         sa_type=_pg_enum(HandoffStatus, "handoffstatus"),
     )
+    message_id: UUID | None = Field(default=None, foreign_key="message.id")
+    question: str | None = Field(default=None)
+    summary: str | None = Field(default=None)

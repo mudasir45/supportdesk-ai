@@ -6,6 +6,7 @@ import {
   ApiError,
   sendChat,
   sendFeedback,
+  type ChatMode,
   type ChatSource,
   type FeedbackRating,
 } from "@/lib/api";
@@ -14,6 +15,7 @@ type Turn = {
   role: "user" | "assistant";
   content: string;
   messageId?: string;
+  mode?: ChatMode;
   sources?: ChatSource[];
   handoffCreated?: boolean;
   ticketId?: string | null;
@@ -102,6 +104,7 @@ export function ChatThread({
           role: "assistant",
           content: result.answer,
           messageId: result.message_id,
+          mode: result.mode,
           sources: result.sources,
           handoffCreated: result.handoff_created,
           ticketId: result.ticket_id,
@@ -157,9 +160,17 @@ export function ChatThread({
           ) : (
             <div key={turn.messageId ?? index} className="space-y-2 text-sm">
               <p className="whitespace-pre-wrap">{turn.content}</p>
-              {turn.handoffCreated ? (
+              {turn.mode === "out_of_scope" ? (
+                <p className="text-xs text-muted">This is outside what this assistant covers.</p>
+              ) : null}
+              {turn.mode === "partial" ? (
+                <p className="text-xs text-muted">Part of this is not in the documents.</p>
+              ) : null}
+              {turn.mode === "handoff" ? (
                 <div className="border border-notice-line bg-notice px-3 py-2 text-notice-ink">
-                  <p className="font-semibold">Handoff ticket created</p>
+                  <p className="font-semibold">
+                    {turn.handoffCreated ? "Handoff ticket created" : "Already with the team"}
+                  </p>
                   <p>
                     {turn.ticketId ? (
                       <>
@@ -178,7 +189,8 @@ export function ChatThread({
                   <ul className="mt-1 space-y-1">
                     {turn.sources.map((source) => (
                       <li key={source.chunk_id}>
-                        Chunk {source.chunk_index} · similarity {source.similarity.toFixed(4)}
+                        {source.filename || "Document"} · chunk {source.chunk_index} · similarity{" "}
+                        {source.similarity.toFixed(4)}
                       </li>
                     ))}
                   </ul>
@@ -189,8 +201,8 @@ export function ChatThread({
                   <button
                     type="button"
                     className="inline-flex items-center gap-1 border border-line px-2 py-1 text-xs disabled:opacity-50"
-                    disabled={pendingFeedback === turn.messageId || turn.feedback === "up"}
-                    onClick={() => rate(turn.messageId!, "up")}
+                    disabled={pendingFeedback === turn.messageId || Boolean(turn.feedback)}
+                    onClick={() => rate(turn.messageId!, "helpful")}
                   >
                     <ThumbsUp size={14} aria-hidden="true" />
                     Helpful
@@ -198,15 +210,15 @@ export function ChatThread({
                   <button
                     type="button"
                     className="inline-flex items-center gap-1 border border-line px-2 py-1 text-xs disabled:opacity-50"
-                    disabled={pendingFeedback === turn.messageId || turn.feedback === "down"}
-                    onClick={() => rate(turn.messageId!, "down")}
+                    disabled={pendingFeedback === turn.messageId || Boolean(turn.feedback)}
+                    onClick={() => rate(turn.messageId!, "not_helpful")}
                   >
                     <ThumbsDown size={14} aria-hidden="true" />
                     Not helpful
                   </button>
                   {turn.feedback ? (
                     <span className="self-center text-xs text-muted">
-                      Recorded as {turn.feedback === "up" ? "helpful" : "not helpful"}
+                      Recorded as {turn.feedback === "helpful" ? "helpful" : "not helpful"}
                     </span>
                   ) : null}
                 </div>

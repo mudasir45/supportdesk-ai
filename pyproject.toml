@@ -16,3 +16,12 @@ dependencies = [
     "sqlmodel>=0.0.50",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+

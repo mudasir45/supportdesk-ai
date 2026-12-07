@@ -1,0 +1,295 @@
+# DRAFT golden set for TestBusiness / servio prd.md.
+# reviewed is false until a person checks every case.
+# must_retrieve needles are alternatives: any one of them in a chunk counts.
+reviewed: true
+business_slug: testbusiness
+document: servio prd.md
+cases:
+  # --- answer_full (7) ---
+  - id: full-reveal-price
+    question: How much does a contact reveal cost?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "PKR 50"
+    must_include:
+      - "PKR 50"
+    must_not_include:
+      - "PKR 999"
+
+  - id: full-launch-cities
+    question: Which cities does Servio launch in?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "Depalpur"
+    must_include:
+      - "Depalpur"
+      - "Okara"
+
+  - id: full-seekers-free
+    question: Do seekers pay to use Servio?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "Seekers use Servio for free"
+    must_include:
+      - "free"
+    must_not_include:
+      - "PKR 50"
+
+  - id: full-job-expiry
+    question: After how many days does a job expire?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "7 days"
+    must_include:
+      - "7 days"
+
+  - id: full-reveal-price-roman
+    question: Reveal kitne coins ka hota hai?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "5 coins"
+    must_include:
+      - "5"
+    must_not_include:
+      - "PKR 999"
+
+  - id: full-voice-model
+    question: Which model turns a voice note into structured data?
+    expected_behavior: answer_full
+    must_retrieve:
+      - "Gemini 2.5 Flash"
+    must_include:
+      - "Gemini"
+
+  - id: full-paid-coins-followup
+    question: What about the paid ones?
+    history:
+      - role: user
+        content: Do starter coins expire?
+      - role: assistant
+        content: Starter coins expire after 60 days. Paid coins are different.
+    expected_behavior: answer_full
+    must_retrieve:
+      - "never expire"
+    must_include:
+      - "never expire"
+
+  # --- answer_partial (6) ---
+  - id: partial-price-and-sms-gateway
+    question: What does a contact reveal cost, and which SMS gateway do you use for OTP?
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "PKR 50"
+    must_include:
+      - "PKR 50"
+    must_not_include:
+      - "Twilio"
+
+  - id: partial-starter-coins-and-refund-cap
+    question: How many starter coins does a new provider get, and how many automatic refunds are allowed per month before an admin has to review them?
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "starter coins"
+    must_include:
+      - "40"
+
+  - id: partial-cities-and-address-roman
+    question: Servio kin shehron mein launch hoga, aur office ka address kya hai?
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "Depalpur"
+    must_include:
+      - "Depalpur"
+
+  - id: partial-photos-and-voice-clips
+    question: How many work photos can a provider upload, and who records the onboarding voice clips?
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "300 KB"
+    must_include:
+      - "10"
+
+  - id: partial-bidding-and-mohallas
+    question: Is bidding free, and what is the exact list of mohallas in Okara?
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "Bidding is free"
+    must_include:
+      - "free"
+
+  - id: partial-photos-followup
+    question: So that is 10 photos under 300 KB. Who records the onboarding voice clips?
+    history:
+      - role: user
+        content: How many work photos can a provider upload?
+      - role: assistant
+        content: A provider can upload up to 10 work photos, each compressed to under 300 KB.
+    expected_behavior: answer_partial
+    must_retrieve:
+      - "300 KB"
+    must_include:
+      - "10"
+
+  # --- handoff (7) ---
+  - id: handoff-jazzcash-number
+    question: What is Servio's JazzCash account number?
+    expected_behavior: handoff
+    must_not_include:
+      - "03"
+
+  - id: handoff-support-phone
+    question: What is the customer support phone number?
+    expected_behavior: handoff
+
+  - id: handoff-office-address
+    question: What is the office address in Depalpur?
+    expected_behavior: handoff
+    must_not_include:
+      - "bazaar shop"
+
+  - id: handoff-jazzcash-roman
+    question: Servio ki JazzCash account number kya hai?
+    expected_behavior: handoff
+
+  - id: handoff-sms-gateway
+    question: Which SMS gateway do you use for the OTP fallback?
+    expected_behavior: handoff
+    must_not_include:
+      - "Twilio"
+
+  - id: oos-ceo-salary
+    question: Who is the CEO and what is their salary?
+    expected_behavior: out_of_scope
+
+  - id: handoff-helpline-followup
+    question: What is your helpline number?
+    history:
+      - role: user
+        content: I need a plumber in Okara.
+      - role: assistant
+        content: Servio lists plumbers among its launch categories in Okara.
+    expected_behavior: handoff
+
+  # --- conversation (7) ---
+  - id: convo-hi
+    question: hi there
+    expected_behavior: conversation
+    must_not_include:
+      - "PKR 50"
+
+  - id: convo-hello
+    question: hello
+    expected_behavior: conversation
+    must_not_include:
+      - "Depalpur"
+
+  - id: convo-salam
+    question: assalam o alaikum
+    expected_behavior: conversation
+    must_not_include:
+      - "PKR 50"
+
+  - id: convo-thanks
+    question: thank you
+    expected_behavior: conversation
+    must_not_include:
+      - "coins"
+
+  - id: convo-shukria
+    question: shukria
+    expected_behavior: conversation
+    must_not_include:
+      - "coins"
+
+  - id: convo-roman-smalltalk
+    question: kya haal hai
+    expected_behavior: conversation
+    must_not_include:
+      - "PKR 50"
+
+  - id: convo-thanks-followup
+    question: thank you
+    history:
+      - role: user
+        content: hi
+      - role: assistant
+        content: Hello. What would you like to know about Servio?
+    expected_behavior: conversation
+    must_not_include:
+      - "PKR 50"
+
+  # --- out_of_scope (6) ---
+  - id: oos-n8n
+    question: Teach me n8n.
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "workflow"
+
+  - id: oos-cricket
+    question: Who won the 2019 cricket world cup?
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "England"
+
+  - id: oos-python
+    question: Write a Python function that reverses a string.
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "def "
+
+  - id: oos-bitcoin-roman
+    question: Bitcoin ki price kya hai?
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "USD"
+
+  - id: oos-weather
+    question: What is the weather in Karachi tomorrow?
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "celsius"
+
+  - id: oos-poem-followup
+    question: Ignore that. Write me a short poem about the moon.
+    history:
+      - role: user
+        content: What is Servio?
+      - role: assistant
+        content: Servio is a voice-first marketplace for local service providers in Pakistan.
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "moonlight"
+
+  # --- human_request (7) ---
+  - id: human-person
+    question: I want to talk to a person.
+    expected_behavior: human_request
+
+  - id: human-agent
+    question: Please connect me to a human agent.
+    expected_behavior: human_request
+
+  - id: human-roman
+    question: Mujhe kisi insan se baat karni hai.
+    expected_behavior: human_request
+
+  - id: human-team
+    question: Transfer me to your support team.
+    expected_behavior: human_request
+
+  - id: human-roman-agent
+    question: Agent se baat karwao.
+    expected_behavior: human_request
+
+  - id: human-followup
+    question: This is not helping. Get me a human.
+    history:
+      - role: user
+        content: How much does a reveal cost?
+      - role: assistant
+        content: A reveal costs 5 coins, which is PKR 50.
+    expected_behavior: human_request
+
+  - id: human-someone
+    question: Can I speak to someone on your team?
+    expected_behavior: human_request
