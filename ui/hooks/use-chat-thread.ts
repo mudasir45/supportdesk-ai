@@ -1,7 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import type { FeedbackRating } from "@/lib/api";
+import { handoffSummary } from "@/lib/chat-presentation";
 import {
   getServerThreadSnapshot,
   getThreadSnapshot,
@@ -10,6 +11,7 @@ import {
   sendMessage,
   startNewChat,
   subscribe,
+  syncConversation,
   type Thread,
 } from "@/lib/chat-session";
 
@@ -32,6 +34,29 @@ export function useChatThread(businessId: string): {
     getServerThreadSnapshot,
   );
   const hydrated = useSyncExternalStore(subscribeHydrated, () => true, () => false);
+  const waitingOnTeam = Boolean(handoffSummary(thread.turns));
+
+  useEffect(() => {
+    if (!hydrated || !thread.conversationId) return;
+    void syncConversation(businessId);
+  }, [businessId, hydrated, thread.conversationId]);
+
+  useEffect(() => {
+    if (!hydrated || !thread.conversationId || !waitingOnTeam || thread.sending) return;
+
+    const tick = () => {
+      if (document.visibilityState === "hidden") return;
+      void syncConversation(businessId);
+    };
+    const timer = window.setInterval(tick, 4000);
+    window.addEventListener("focus", tick);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", tick);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [businessId, hydrated, thread.conversationId, thread.sending, waitingOnTeam]);
 
   return {
     thread,

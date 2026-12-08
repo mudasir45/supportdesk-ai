@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronDown, SquarePen } from "lucide-react";
+import { SquarePen } from "lucide-react";
 import type { Business } from "@/lib/api";
+import { BusinessSwitcher } from "@/components/chat/business-switcher";
 
 export function ThreadHeader({
   businessName,
@@ -59,27 +60,13 @@ export function ThreadHeader({
     <div className="shrink-0 border-b border-line bg-surface">
       <header className="flex items-center gap-3 px-4 py-3.5 md:px-5">
         <div className="min-w-0 flex-1">
-          {canSwitch ? <h1 className="sr-only">Chat with {businessName}</h1> : null}
-          {canSwitch ? (
-            <label className="relative inline-flex max-w-full items-center">
-              <span className="sr-only">Business</span>
-              <select
-                value={businessId}
-                onChange={(event) => onBusinessChange?.(event.target.value)}
-                className="max-w-full cursor-pointer appearance-none border-0 bg-transparent pr-6 text-[17px] font-semibold tracking-[-0.02em] text-ink"
-              >
-                {businesses?.map((business) => (
-                  <option key={business.id} value={business.id}>
-                    {business.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                size={16}
-                aria-hidden="true"
-                className="pointer-events-none absolute right-0 text-muted"
-              />
-            </label>
+          {canSwitch && businesses && onBusinessChange ? (
+            <BusinessSwitcher
+              businesses={businesses}
+              businessId={businessId}
+              businessName={businessName}
+              onBusinessChange={onBusinessChange}
+            />
           ) : (
             <h1 className="truncate text-[17px] font-semibold tracking-[-0.02em]">
               {businessName || "Chat"}

@@ -1,10 +1,12 @@
 import {
   ApiError,
+  listConversationMessages,
   sendFeedback,
   streamChat,
   type ChatMode,
   type ChatResponse,
   type FeedbackRating,
+  type TicketMessage,
 } from "@/lib/api";
 
 const MODES = new Set<ChatMode>([
@@ -38,6 +40,7 @@ export type ChatTurn = {
   feedback?: FeedbackRating;
   streaming?: boolean;
   pending?: string | null;
+  fromTeam?: boolean;
 };
 
 export type ChatErrorKind = "retry" | null;
@@ -474,4 +477,83 @@ export function startNewChat(businessId: string): void {
     ...emptyThread(),
     generation: thread.generation + 1,
   }));
+}
+
+function turnFromServerMessage(message: TicketMessage): ChatTurn | null {
+  if (message.role === "system") return null;
+  if (message.role === "user") {
+    return {
+      id: message.message_id,
+      role: "user",
+      content: message.content,
+      createdAt: message.created_at ?? "",
+      messageId: message.message_id,
+    };
+  }
+  return {
+    id: message.message_id,
+    role: "assistant",
+    content: message.content,
+    createdAt: message.created_at ?? "",
+    messageId: message.message_id,
+    fromTeam: message.role === "owner",
+  };
+}
+
+export async function syncConversation(businessId: string): Promise<void> {
+  const current = load(businessId);
+  const conversationId = current.conversationId;
+  if (!conversationId || current.sending) return;
+  const generation = current.generation;
+
+  try {
+    const payload = await listConversationMessages(businessId, conversationId);
+    commit(businessId, (thread) => {
+      if (thread.generation !== generation || thread.conversationId !== conversationId) {
+        return thread;
+      }
+      if (thread.sending) return thread;
+
+      const known = new Map<string, ChatTurn>();
+      for (const turn of thread.turns) {
+        if (turn.streaming) continue;
+        const key = turn.messageId || turn.id;
+        known.set(key, turn);
+      }
+
+      const next: ChatTurn[] = [];
+      for (const message of payload.messages) {
+        const mapped = turnFromServerMessage(message);
+        if (!mapped) continue;
+        const existing = known.get(message.message_id);
+        if (existing) {
+          next.push({
+            ...existing,
+            content: mapped.content || existing.content,
+            createdAt: mapped.createdAt || existing.createdAt,
+            fromTeam: mapped.fromTeam || existing.fromTeam,
+            messageId: message.message_id,
+          });
+        } else {
+          next.push(mapped);
+        }
+      }
+
+      const same =
+        next.length === thread.turns.filter((turn) => !turn.streaming).length &&
+        next.every((turn, index) => {
+          const previous = thread.turns.filter((item) => !item.streaming)[index];
+          return (
+            previous &&
+            previous.messageId === turn.messageId &&
+            previous.content === turn.content &&
+            Boolean(previous.fromTeam) === Boolean(turn.fromTeam)
+          );
+        });
+      if (same) return thread;
+      return { ...thread, turns: next };
+    });
+  } catch {
+    // Keep the local thread if the sync request fails.
+  }
 }

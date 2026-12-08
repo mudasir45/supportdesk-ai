@@ -1,7 +1,11 @@
 import type { ChatMode } from "@/lib/api";
 import type { ChatTurn, NormalizedSource } from "@/lib/chat-session";
 
-export function modeLabel(mode: ChatMode | undefined): string | null {
+export function modeLabel(
+  mode: ChatMode | undefined,
+  fromTeam = false,
+): string | null {
+  if (fromTeam) return "Team reply";
   switch (mode) {
     case "conversation":
       return "General reply";
@@ -14,6 +18,10 @@ export function modeLabel(mode: ChatMode | undefined): string | null {
     default:
       return null;
   }
+}
+
+export function hasTeamReply(turns: ChatTurn[]): boolean {
+  return turns.some((turn) => turn.role === "assistant" && turn.fromTeam);
 }
 
 export function sourceDetail(source: NormalizedSource): string {

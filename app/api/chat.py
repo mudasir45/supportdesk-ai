@@ -296,12 +296,114 @@ async def chat_stream(
         yield event
 
 
+class TicketResolveRequest(BaseModel):
+    owner_reply: str | None = None
+
+
+def _ticket_summary(ticket: HandoffTicket) -> dict[str, object]:
+    return {
+        "ticket_id": str(ticket.id),
+        "conversation_id": str(ticket.conversation_id),
+        "reason": ticket.reason,
+        "status": ticket.status,
+        "created_at": ticket.created_at.isoformat() if ticket.created_at else None,
+        "question": ticket.question,
+        "summary": ticket.summary,
+        "owner_reply": ticket.owner_reply,
+    }
+
+
+def _message_role(row: Message) -> str:
+    if row.trace and row.trace.get("source") == "owner":
+        return "owner"
+    return row.role.value
+
+
+def _conversation_messages(db: Session, conversation_id: UUID) -> list[dict[str, object]]:
+    rows = db.exec(
+        select(Message)
+        .where(Message.conversation_id == conversation_id)
+        .order_by(col(Message.created_at), col(Message.id))
+    ).all()
+    return [
+        {
+            "message_id": str(row.id),
+            "role": _message_role(row),
+            "content": row.content,
+            "created_at": row.created_at.isoformat() if row.created_at else None,
+        }
+        for row in rows
+        if row.role != MessageRole.SYSTEM
+    ]
+
+
+def _owner_message(db: Session, ticket: HandoffTicket) -> Message | None:
+    rows = db.exec(
+        select(Message)
+        .where(Message.conversation_id == ticket.conversation_id)
+        .order_by(col(Message.created_at).desc(), col(Message.id).desc())
+    ).all()
+    ticket_id = str(ticket.id)
+    for row in rows:
+        if row.trace and row.trace.get("source") == "owner" and row.trace.get("ticket_id") == ticket_id:
+            return row
+    return None
+
+
+def _write_owner_message(db: Session, ticket: HandoffTicket, reply: str) -> Message:
+    existing = _owner_message(db, ticket)
+    if existing is not None:
+        existing.content = reply
+        existing.trace = {"source": "owner", "ticket_id": str(ticket.id)}
+        db.add(existing)
+        return existing
+    message = Message(
+        conversation_id=ticket.conversation_id,
+        role=MessageRole.ASSISTANT,
+        content=reply,
+        trace={"source": "owner", "ticket_id": str(ticket.id)},
+    )
+    db.add(message)
+    return message
+
+
+def _save_owner_reply(db: Session, ticket: HandoffTicket, reply: str) -> Message:
+    """Persist the owner reply on the ticket and as a chat message customers can see."""
+    ticket.owner_reply = reply
+    message = _write_owner_message(db, ticket, reply)
+    db.add(ticket)
+    db.commit()
+    db.refresh(message)
+    db.refresh(ticket)
+    return message
+
+
+def _backfill_owner_messages(db: Session, conversation_id: UUID) -> None:
+    """Turn older ticket.owner_reply values into chat messages when missing."""
+    tickets = db.exec(
+        select(HandoffTicket).where(HandoffTicket.conversation_id == conversation_id)
+    ).all()
+    changed = False
+    for ticket in tickets:
+        reply = (ticket.owner_reply or "").strip()
+        if not reply or _owner_message(db, ticket) is not None:
+            continue
+        _write_owner_message(db, ticket, reply)
+        changed = True
+    if changed:
+        db.commit()
+
+
 @router.get("/business/{business_id}/handoff-tickets")
 def list_ticket(
     business_id: UUID,
     db: SessionDep,
     status: HandoffStatus = HandoffStatus.OPEN,
 ):
+    business = db.get(Business, business_id)
+    if business is None:
+        raise HTTPException(status_code=404, detail="Business not found")
+
     tickets = db.exec(
         select(HandoffTicket)
         .where(
@@ -311,20 +413,11 @@ def list_ticket(
         .order_by(col(HandoffTicket.created_at).desc())
     ).all()
 
-    return [
-        {
-            "ticket_id": str(ticket.id),
-            "conversation_id": str(ticket.conversation_id),
-            "reason": ticket.reason,
-            "status": ticket.status,
-            "created_at": ticket.created_at.isoformat() if ticket.created_at else None,
-        }
-        for ticket in tickets
-    ]
+    return [_ticket_summary(ticket) for ticket in tickets]
 
 
-@router.patch("/business/{business_id}/handoff-tickets/{ticket_id}/close")
-def close_ticket(
+@router.get("/business/{business_id}/handoff-tickets/{ticket_id}")
+def get_ticket(
     business_id: UUID,
     ticket_id: UUID,
     db: SessionDep,
@@ -333,11 +426,67 @@ def close_ticket(
     if ticket is None or ticket.business_id != business_id:
         raise HTTPException(status_code=404, detail="Ticket not found")
 
+    _backfill_owner_messages(db, ticket.conversation_id)
+    return {
+        **_ticket_summary(ticket),
+        "messages": _conversation_messages(db, ticket.conversation_id),
+    }
+
+
+@router.get("/business/{business_id}/conversations/{conversation_id}/messages")
+def list_conversation_messages(
+    business_id: UUID,
+    conversation_id: UUID,
+    db: SessionDep,
+):
+    conversation = db.get(Conversation, conversation_id)
+    if conversation is None or conversation.business_id != business_id:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    _backfill_owner_messages(db, conversation.id)
+    return {
+        "conversation_id": str(conversation.id),
+        "messages": _conversation_messages(db, conversation.id),
+    }
+
+
+@router.patch("/business/{business_id}/handoff-tickets/{ticket_id}/close")
+def close_ticket(
+    business_id: UUID,
+    ticket_id: UUID,
+    db: SessionDep,
+    request: TicketResolveRequest = TicketResolveRequest(),
+):
+    ticket = db.get(HandoffTicket, ticket_id)
+    if ticket is None or ticket.business_id != business_id:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+
+    cleaned = (request.owner_reply or "").strip()
+    if cleaned:
+        _save_owner_reply(db, ticket, cleaned)
     ticket.status = HandoffStatus.CLOSED
     db.add(ticket)
     db.commit()
+    db.refresh(ticket)
 
-    return {
-        "ticket_id": str(ticket.id),
-        "status": ticket.status,
-    }
+    return _ticket_summary(ticket)
+
+
+@router.patch("/business/{business_id}/handoff-tickets/{ticket_id}/reply")
+def reply_ticket(
+    business_id: UUID,
+    ticket_id: UUID,
+    request: TicketResolveRequest,
+    db: SessionDep,
+):
+    ticket = db.get(HandoffTicket, ticket_id)
+    if ticket is None or ticket.business_id != business_id:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+    if ticket.status != HandoffStatus.OPEN:
+        raise HTTPException(status_code=400, detail="Closed tickets cannot be updated")
+
+    reply = (request.owner_reply or "").strip()
+    if not reply:
+        raise HTTPException(status_code=400, detail="Reply cannot be empty")
+
+    _save_owner_reply(db, ticket, reply)
+    return _ticket_summary(ticket)

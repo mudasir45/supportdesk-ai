@@ -29,11 +29,12 @@ export function AssistantTurn({
   const [pending, setPending] = useState<FeedbackRating | null>(null);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
   const time = messageClock(turn.createdAt);
-  const label = modeLabel(turn.mode);
+  const label = modeLabel(turn.mode, turn.fromTeam);
   const sources = turn.sources ?? [];
   const revealed = Boolean(turn.feedback);
   const writing = Boolean(turn.streaming);
   const caret = writing ? <span className="stream-caret" aria-hidden="true" /> : null;
+  const team = Boolean(turn.fromTeam);
 
   async function rate(rating: FeedbackRating) {
     if (!turn.messageId || pending || turn.feedback) return;
@@ -51,10 +52,12 @@ export function AssistantTurn({
   return (
     <div className={`group flex gap-3 ${arrive ? "chat-arrive" : ""}`}>
       <span
-        className="font-display mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-sm text-paper"
+        className={`font-display mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm ${
+          team ? "bg-accent text-white" : "bg-ink text-paper"
+        }`}
         aria-hidden="true"
       >
-        {businessInitial(businessName)}
+        {team ? "T" : businessInitial(businessName)}
       </span>
       <div className="min-w-0 max-w-[65ch] flex-1">
         {turn.content.trim().length > 0 ? (
@@ -116,7 +119,7 @@ export function AssistantTurn({
             ) : null}
           </div>
         ) : null}
-        {!writing && turn.messageId ? (
+        {!writing && !team && turn.messageId ? (
           <div
             className={
               revealed

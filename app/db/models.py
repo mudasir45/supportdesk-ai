@@ -122,3 +122,4 @@ class HandoffTicket (BaseModel, table=True):
     message_id: UUID | None = Field(default=None, foreign_key="message.id")
     question: str | None = Field(default=None)
     summary: str | None = Field(default=None)
+    owner_reply: str | None = Field(default=None)

@@ -96,12 +96,28 @@ export type HandoffTicket = {
   reason: string;
   status: HandoffStatus;
   created_at: string | null;
+  question: string | null;
+  summary: string | null;
+  owner_reply: string | null;
 };
 
-export type ClosedTicket = {
-  ticket_id: string;
-  status: HandoffStatus;
+export type TicketMessage = {
+  message_id: string;
+  role: "user" | "assistant" | "system" | "owner";
+  content: string;
+  created_at: string | null;
 };
+
+export type ConversationMessages = {
+  conversation_id: string;
+  messages: TicketMessage[];
+};
+
+export type HandoffTicketDetail = HandoffTicket & {
+  messages: TicketMessage[];
+};
+
+export type ClosedTicket = HandoffTicket;
 
 export type FeedbackRating = "helpful" | "not_helpful";
 
@@ -346,13 +362,53 @@ export function listHandoffTickets(
   );
 }
 
+export function getHandoffTicket(
+  businessId: string,
+  ticketId: string,
+): Promise<HandoffTicketDetail> {
+  return request<HandoffTicketDetail>(
+    `/business/${businessId}/handoff-tickets/${ticketId}`,
+  );
+}
+
+export function listConversationMessages(
+  businessId: string,
+  conversationId: string,
+): Promise<ConversationMessages> {
+  return request<ConversationMessages>(
+    `/business/${businessId}/conversations/${conversationId}/messages`,
+  );
+}
+
 export function closeHandoffTicket(
   businessId: string,
   ticketId: string,
+  ownerReply?: string,
 ): Promise<ClosedTicket> {
   return request<ClosedTicket>(
     `/business/${businessId}/handoff-tickets/${ticketId}/close`,
-    { method: "PATCH" },
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        owner_reply: ownerReply?.trim() ? ownerReply.trim() : null,
+      }),
+    },
+  );
+}
+
+export function replyHandoffTicket(
+  businessId: string,
+  ticketId: string,
+  ownerReply: string,
+): Promise<HandoffTicket> {
+  return request<HandoffTicket>(
+    `/business/${businessId}/handoff-tickets/${ticketId}/reply`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ owner_reply: ownerReply }),
+    },
   );
 }
 

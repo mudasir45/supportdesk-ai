@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { Headset } from "lucide-react";
 
-export function HandoffNote({ ticketId }: { ticketId: string | null }) {
+export function HandoffNote({
+  ticketId,
+  teamReplied = false,
+}: {
+  ticketId: string | null;
+  teamReplied?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 
@@ -30,7 +36,11 @@ export function HandoffNote({ ticketId }: { ticketId: string | null }) {
           <Headset size={16} />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-medium text-notice-ink">A team member will follow up.</p>
+          <p className="text-sm font-medium text-notice-ink">
+            {teamReplied
+              ? "The team replied in this chat."
+              : "A team member will follow up."}
+          </p>
           {ticketId ? (
             <p className="mt-1 text-sm text-notice-ink">
               Reference{" "}

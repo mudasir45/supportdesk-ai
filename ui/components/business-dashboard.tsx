@@ -71,10 +71,17 @@ export function BusinessDashboard({ params }: { params: Promise<{ id: string }> 
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm text-muted">Business</p>
-          <h1 className="text-2xl font-semibold">{current.name}</h1>
+          <Link href="/businesses" className="text-sm text-muted hover:text-ink">
+            Businesses
+          </Link>
+          <h1 className="mt-1 font-display text-3xl font-medium tracking-[-0.02em]">
+            {current.name}
+          </h1>
         </div>
-        <Link href={`/chat?business=${id}`} className="text-sm text-accent">
+        <Link
+          href={`/chat?business=${id}`}
+          className="inline-flex h-10 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white"
+        >
           Open customer chat
         </Link>
       </div>

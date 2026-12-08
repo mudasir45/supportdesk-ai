@@ -57,7 +57,7 @@ body {
   scrollbar-color: color-mix(in srgb, var(--muted) 45%, white) transparent;
 }
 
-.desk-chat .user-bubble {
+.user-bubble {
   background: #dfe6ef;
 }
 

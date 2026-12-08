@@ -94,6 +94,10 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
 
   return (
     <div className="space-y-6">
+      <div className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-6 text-muted">
+        Upload a document, then wait until its state is Embedded. Chat answers only use embedded
+        chunks. If embedding stops early, use Retry embedding.
+      </div>
       <form onSubmit={onUpload} className="flex flex-wrap items-end gap-3">
         <label className="text-sm">
           Upload a PDF, TXT, or Markdown file
@@ -108,7 +112,7 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
         <button
           type="submit"
           disabled={!file || uploading}
-          className="bg-accent px-3 py-2 text-sm text-white disabled:opacity-50"
+          className="h-10 rounded-full bg-accent px-3.5 text-sm font-medium text-white disabled:opacity-50"
         >
           {uploading ? "Uploading…" : "Upload"}
         </button>

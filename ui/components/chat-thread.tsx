@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { listBusinesses, type Business } from "@/lib/api";
-import { handoffSummary } from "@/lib/chat-presentation";
+import { handoffSummary, hasTeamReply } from "@/lib/chat-presentation";
 import { starterPrompts } from "@/lib/starters";
 import { useBusinessDocuments } from "@/hooks/use-business-documents";
 import { useChatThread } from "@/hooks/use-chat-thread";
@@ -80,6 +80,7 @@ export function ChatThread({
   const prompts =
     documents.status === "loading" ? [] : starterPrompts(name, filenames);
   const handoff = handoffSummary(chat.thread.turns);
+  const teamReplied = hasTeamReply(chat.thread.turns);
   const count = documents.status === "ready" ? documents.filenames.length : 0;
 
   function send(question: string) {
@@ -140,7 +141,9 @@ export function ChatThread({
           </div>
         </div>
       ) : null}
-      {handoff ? <HandoffNote ticketId={handoff.ticketId} /> : null}
+      {handoff ? (
+        <HandoffNote ticketId={handoff.ticketId} teamReplied={teamReplied} />
+      ) : null}
       <Composer sending={chat.thread.sending} onSend={send} />
     </div>
   );
