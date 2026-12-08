@@ -3,9 +3,16 @@
 import { useState } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { ApiError, type FeedbackRating } from "@/lib/api";
-import { businessInitial, messageClock, modeLabel, sourceDetail } from "@/lib/chat-presentation";
+import {
+  businessInitial,
+  hasFollowupNote,
+  messageClock,
+  modeLabel,
+  sourceDetail,
+} from "@/lib/chat-presentation";
 import type { ChatTurn } from "@/lib/chat-session";
 import { AnswerBody } from "@/components/chat/answer-body";
+import { HandoffNote } from "@/components/chat/handoff-note";
 
 export function AssistantTurn({
   turn,
@@ -16,6 +23,11 @@ export function AssistantTurn({
   onToggleSources,
   onCite,
   onRate,
+  businessId,
+  conversationId,
+  offerEmail,
+  onContactSaved,
+  onDismissNote,
 }: {
   turn: ChatTurn;
   businessName: string;
@@ -25,6 +37,11 @@ export function AssistantTurn({
   onToggleSources: () => void;
   onCite: (index: number) => void;
   onRate: (messageId: string, rating: FeedbackRating) => Promise<void>;
+  businessId: string;
+  conversationId?: string;
+  offerEmail: boolean;
+  onContactSaved: () => void;
+  onDismissNote: () => void;
 }) {
   const [pending, setPending] = useState<FeedbackRating | null>(null);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
@@ -80,6 +97,17 @@ export function AssistantTurn({
             {time ? <time dateTime={turn.createdAt}>{time}</time> : null}
             {label ? <span>{label}</span> : null}
           </p>
+        ) : null}
+        {hasFollowupNote(turn) && !turn.noteDismissed ? (
+          <HandoffNote
+            businessId={businessId}
+            conversationId={conversationId}
+            note={turn.ticketNote}
+            offerEmail={offerEmail && !turn.hasEmail}
+            contactSaved={Boolean(turn.contactSaved || turn.hasEmail)}
+            onSaved={onContactSaved}
+            onDismiss={onDismissNote}
+          />
         ) : null}
         {!writing && sources.length > 0 ? (
           <div className="mt-2">

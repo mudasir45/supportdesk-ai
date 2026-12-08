@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
 from app.db.models import Business, HandoffReason, HandoffTicket, Message, MessageRole
-from app.services.rag.policy import NO_DOCUMENT_ANSWER
+from app.services.rag.generation import GroundedAnswer
 from app.services.rag.schemas import Route
 
 
@@ -50,13 +50,13 @@ def test_greeting_does_not_retrieve_or_create_ticket(
     monkeypatch.setattr("app.services.rag.pipeline.generate_from_chunks", answer)
     monkeypatch.setattr(
         "app.services.rag.pipeline.generate_conversation_reply",
-        lambda business_name, question: "Hello. How can I help?",
+        lambda *args, **kwargs: "Hello. How can I help?",
     )
 
     body = _post(client, business.id, "hi there")
 
     assert body["mode"] == "conversation"
-    assert body["answer"] == "Hello. How can I help?"
+    assert body["answer"] == "Hello."
     assert body["handoff_created"] is False
     assert body["ticket_id"] is None
     assert body["handoff_reason"] is None
@@ -82,7 +82,7 @@ def test_out_of_scope_does_not_create_ticket(
     monkeypatch.setattr("app.services.rag.pipeline.retrieve_chunks", retrieve)
     monkeypatch.setattr(
         "app.services.rag.pipeline.generate_decline_reply",
-        lambda business_name, question: "I can only help with this business.",
+        lambda *args, **kwargs: "I can only help with this business.",
     )
 
     body = _post(client, business.id, "teach me n8n")
@@ -103,7 +103,12 @@ def test_business_question_with_no_docs_creates_one_ticket(
 
     def answer(*args, **kwargs):
         answer_calls["count"] += 1
-        raise AssertionError("generation should be skipped when nothing is retrieved")
+        return GroundedAnswer(
+            "none",
+            "I don't see a refund policy in the documents. They cover onboarding.",
+            [],
+            "refund policy",
+        )
 
     monkeypatch.setattr(
         "app.services.rag.pipeline.route_message",
@@ -116,12 +121,13 @@ def test_business_question_with_no_docs_creates_one_ticket(
     body = _post(client, business.id, question)
 
     assert body["mode"] == "handoff"
-    assert body["answer"] == NO_DOCUMENT_ANSWER
+    assert "onboarding" in body["answer"]
+    assert "I don't have that in my knowledge base." not in body["answer"]
+    assert answer_calls["count"] == 1
     assert body["handoff_created"] is True
     assert body["ticket_id"] is not None
     assert body["handoff_reason"] == "not_in_docs"
     assert body["sources"] == []
-    assert answer_calls["count"] == 0
 
     tickets = db.exec(
         select(HandoffTicket).where(
@@ -147,13 +153,18 @@ def test_business_question_with_no_docs_creates_one_ticket(
     assert assistant.trace["answerability"] == "none"
     assert assistant.trace["mode"] == "handoff"
 
-    again = _post(client, business.id, "And the warranty?", body["conversation_id"])
+    assert body["ticket_created"] is True
+    assert body["ticket_topic"]
+    again = _post(client, business.id, question, body["conversation_id"])
     assert again["mode"] == "handoff"
     assert again["handoff_created"] is False
+    assert again["ticket_created"] is False
     assert again["ticket_id"] == body["ticket_id"]
+    db.expire_all()
     tickets_after = db.exec(
         select(HandoffTicket).where(
             HandoffTicket.conversation_id == UUID(body["conversation_id"])
         )
     ).all()
     assert len(tickets_after) == 1
+    assert tickets_after[0].count == 2

@@ -127,3 +127,15 @@ body {
     opacity: 0;
   }
 }
+
+@keyframes ingest-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ingest-spinner {
+    animation: ingest-spin 0.75s linear infinite;
+  }
+}

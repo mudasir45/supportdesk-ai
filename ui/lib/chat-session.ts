@@ -15,6 +15,7 @@ const MODES = new Set<ChatMode>([
   "grounded",
   "partial",
   "handoff",
+  "clarify",
 ]);
 
 export type NormalizedSource = {
@@ -36,7 +37,14 @@ export type ChatTurn = {
   mode?: ChatMode;
   sources?: NormalizedSource[];
   handoffCreated?: boolean;
-  ticketId?: string | null;
+  ticketCreated?: boolean;
+  ticketTopic?: string | null;
+  ticketNote?: string | null;
+  showNote?: boolean;
+  offerEmail?: boolean;
+  hasEmail?: boolean;
+  contactSaved?: boolean;
+  noteDismissed?: boolean;
   feedback?: FeedbackRating;
   streaming?: boolean;
   pending?: string | null;
@@ -132,9 +140,9 @@ export function normalizeSource(value: unknown): NormalizedSource | null {
       ? raw.similarity
       : null;
   const filename =
-    typeof raw.filename === "string" && raw.filename.trim().length > 0
-      ? raw.filename.trim()
-      : "Document";
+    (typeof raw.display_title === "string" && raw.display_title.trim()) ||
+    (typeof raw.filename === "string" && raw.filename.trim()) ||
+    "Untitled";
   const page = raw.page_number;
   const pageNumber = typeof page === "number" && Number.isFinite(page) ? page : null;
   const section =
@@ -172,7 +180,18 @@ function normalizeTurn(value: unknown): ChatTurn | null {
     mode: asMode(raw.mode),
     sources,
     handoffCreated: raw.handoffCreated === true,
-    ticketId: typeof raw.ticketId === "string" ? raw.ticketId : null,
+    ticketCreated: raw.ticketCreated === true,
+    ticketTopic: typeof raw.ticketTopic === "string" && raw.ticketTopic.trim()
+      ? raw.ticketTopic.trim()
+      : null,
+    ticketNote: typeof raw.ticketNote === "string" && raw.ticketNote.trim()
+      ? raw.ticketNote.trim()
+      : null,
+    showNote: raw.showNote === true,
+    offerEmail: raw.offerEmail === true,
+    hasEmail: raw.hasEmail === true,
+    contactSaved: raw.contactSaved === true || raw.hasEmail === true,
+    noteDismissed: raw.noteDismissed === true,
     feedback: asFeedback(raw.feedback),
   };
 }
@@ -180,7 +199,8 @@ function normalizeTurn(value: unknown): ChatTurn | null {
 function readStorage(businessId: string): Thread | null {
   if (typeof window === "undefined") return null;
   try {
-    const raw = sessionStorage.getItem(storageKey(businessId));
+    const key = storageKey(businessId);
+    const raw = localStorage.getItem(key) ?? sessionStorage.getItem(key);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return null;
@@ -209,7 +229,7 @@ function writeStorage(businessId: string, thread: Thread): void {
         .filter((turn) => !turn.streaming)
         .map(({ streaming: _streaming, pending: _pending, ...turn }) => turn),
     };
-    sessionStorage.setItem(storageKey(businessId), JSON.stringify(payload));
+    localStorage.setItem(storageKey(businessId), JSON.stringify(payload));
   } catch {
     // Session storage can be unavailable. The conversation still works in memory.
   }
@@ -307,7 +327,19 @@ function createAssistantTurn(result: ChatResponse): ChatTurn {
     mode: asMode(result.mode),
     sources,
     handoffCreated: result.handoff_created === true,
-    ticketId: typeof result.ticket_id === "string" ? result.ticket_id : null,
+    ticketCreated: result.ticket_created === true || result.handoff_created === true,
+    ticketTopic:
+      typeof result.ticket_topic === "string" && result.ticket_topic.trim()
+        ? result.ticket_topic.trim()
+        : null,
+    ticketNote:
+      typeof result.ticket_note === "string" && result.ticket_note.trim()
+        ? result.ticket_note.trim()
+        : null,
+    showNote: result.show_note === true,
+    offerEmail: result.offer_email === true,
+    hasEmail: result.has_email === true,
+    contactSaved: result.has_email === true,
   };
 }
 
@@ -466,6 +498,26 @@ export async function rateMessage(
     ...thread,
     turns: thread.turns.map((turn) =>
       turn.messageId === messageId ? { ...turn, feedback: result.feedback } : turn,
+    ),
+  }));
+}
+
+export function dismissNote(businessId: string, turnId: string): void {
+  commit(businessId, (thread) => ({
+    ...thread,
+    turns: thread.turns.map((turn) =>
+      turn.id === turnId ? { ...turn, noteDismissed: true } : turn,
+    ),
+  }));
+}
+
+export function markContactSaved(businessId: string, turnId: string): void {
+  commit(businessId, (thread) => ({
+    ...thread,
+    turns: thread.turns.map((turn) =>
+      turn.id === turnId || turn.ticketTopic || turn.ticketCreated
+        ? { ...turn, contactSaved: true }
+        : turn,
     ),
   }));
 }

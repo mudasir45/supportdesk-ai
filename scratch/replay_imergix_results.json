@@ -1,0 +1,1524 @@
+[
+  {
+    "label": "new",
+    "message": "hi there",
+    "conversation_id": "1b15c57e-8509-4707-9e11-388e46cc0c78",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "hi there",
+      "frustrated": false
+    },
+    "standalone_query": "hi there",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1407.7,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Hi! How can I assist you today? If you have any questions about FastAPI, databases, or anything else, feel free to ask!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nhi there\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "hello",
+    "conversation_id": "0dd221e0-8ebd-4a93-9c7f-eac8e8f7913b",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "hello",
+      "frustrated": false
+    },
+    "standalone_query": "hello",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2731.1,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Hello! How can I assist you today?",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nhello\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "aoa",
+    "conversation_id": "78076e74-d9a9-41da-bb79-7c429e47f693",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "aoa",
+      "frustrated": false
+    },
+    "standalone_query": "aoa",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1479.7,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Wa alaikum assalam! How can I assist you today?",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\naoa\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "thanks",
+    "conversation_id": "2b3c3ca5-5682-4034-b316-e5f83a0a34b4",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "thanks",
+      "frustrated": false
+    },
+    "standalone_query": "thanks",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 916.3,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "You're welcome! If you have any questions or need help with anything else, feel free to ask.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nthanks\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "perfect!",
+    "conversation_id": "5396d570-5d26-4405-a387-399a2e332470",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "perfect!",
+      "frustrated": false
+    },
+    "standalone_query": "perfect!",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 899.7,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "I'm glad you think so! If you have any questions or need assistance with anything related to imergix, feel free to ask.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nperfect!\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "ok",
+    "conversation_id": "fd65366a-e954-41d3-acf1-b939696c2ef4",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "ok",
+      "frustrated": false
+    },
+    "standalone_query": "ok",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1027.9,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Great! If you have any questions or need assistance with anything related to imergix, just let me know. I'm here to help!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nok\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "lol",
+    "conversation_id": "84091e16-6945-4921-a5f2-bc400c642d2e",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "lol",
+      "frustrated": false
+    },
+    "standalone_query": "lol",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1020.8,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Glad to see you're enjoying the chat! If you have any questions or topics you'd like to discuss about FastAPI or Python, feel free to ask.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nlol\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "can I get more info about your bussiness",
+    "conversation_id": "50d8fb7f-b33a-43c8-9406-e48024248777",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "can I get more info about your bussiness",
+      "frustrated": false
+    },
+    "standalone_query": "can I get more info about your bussiness",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2159.7,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "Imergix focuses on providing a structured learning pathway for those interested in AI application development through the Agentic AI Engineer Roadmap. This road",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\ncan I get more info about your bussiness\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\ncan I get more info about your bussiness",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "Imergix focuses on providing a structured learning pathway for those interested in AI application development through the Agentic AI Engineer Roadmap. This roadmap covers various topics essential for building and deploying applications using FastAPI and connecting them with language models. It starts with foundational skills like FastAPI basics and CRUD operations, advancing through essential Python skills, LLM fundamentals, retrieval-augmented generation, and more. Ultimately, participants can create AI applications that efficiently utilize tools and access data.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "what does your business do?",
+    "conversation_id": "18d59acc-efdf-4aa4-9ccb-3a76f3bae221",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what does your business do?",
+      "frustrated": false
+    },
+    "standalone_query": "what does your business do?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2263.2,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "Imergix focuses on providing a structured learning pathway for developing skills in AI application development. Their offerings include a comprehensive roadmap ",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nwhat does your business do?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat does your business do?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "Imergix focuses on providing a structured learning pathway for developing skills in AI application development. Their offerings include a comprehensive roadmap for becoming an Agentic AI Engineer. This roadmap covers various topics starting from FastAPI foundations, CRUD operations, and essential Python, to connecting with language models, retrieval-augmented generation, and building AI agents. It is designed to help users progressively learn and implement projects that enable them to create and deploy AI applications.",
+      "citations": [],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "what are your services?",
+    "conversation_id": "e0a03990-4839-44f7-be90-d8cd84e4d88b",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what are your services?",
+      "frustrated": false
+    },
+    "standalone_query": "what are your services?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 3606.3,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "imergix offers a structured learning pathway for developing skills in AI application development, particularly through the Agentic AI Engineer Roadmap. This inc",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nwhat are your services?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat are your services?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "imergix offers a structured learning pathway for developing skills in AI application development, particularly through the Agentic AI Engineer Roadmap. This includes training in: \n1. **FastAPI Foundations** - Building a backend, understanding client communication, and basic error handling. \n2. **CRUD and Databases** - Creating APIs that can save, find, change, and delete information. \n3. **Essential Python for Backend Work** - Learning Python skills relevant to backend development. \n4. **LLM Fundamentals** - Connecting backends to language models and essential operations with LLMs. \n5. **Retrieval-Augmented Generation (RAG)** - Teaching how LLMs can use data from your documents to answer questions. \n6. **Tool Calling and Agent Basics** - Enabling models to choose and use tools to perform tasks effectively. \n\nThese stages prepare learners to build and deploy applications that integrate AI effectively.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "what services are you offering?",
+    "conversation_id": "8f8d20f4-9b8c-499b-b435-0ac4f4391cb9",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what services are you offering?",
+      "frustrated": false
+    },
+    "standalone_query": "what services are you offering?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 4053.0,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "We offer a structured learning pathway for developing skills in AI application development through the Agentic AI Engineer Roadmap. This roadmap covers various ",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nwhat services are you offering?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat services are you offering?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "We offer a structured learning pathway for developing skills in AI application development through the Agentic AI Engineer Roadmap. This roadmap covers various stages, starting from FastAPI foundations to creating applications that integrate with language models. The key topics include:\n\n1. **FastAPI Foundations**: Learn to build a backend, including routes, error handling, and communication.\n2. **CRUD and Databases**: Develop a small API for data management using SQLite and testing with Swagger UI.\n3. **Essential Python for Backend Work**: Gain critical Python skills tailored for backend development.\n4. **LLM Fundamentals**: Connect your API to language models, learning about tokens, prompts, and error handling.\n5. **Retrieval-Augmented Generation (RAG)**: Implement strategies to utilize database information for answering queries.\n6. **Tool Calling and Agent Basics**: Enable models to choose and execute tasks using tools.\n\nThese stages are designed to progressively build your expertise, allowing you to deploy advanced AI applications successfully.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "how can I book a service?",
+    "conversation_id": "5f04f09e-187a-4946-ad5f-3b8bb790f5bf",
+    "history_len_before": 0,
+    "router_intent": "business",
+    "raw_router": {
+      "intent": "business",
+      "standalone_query": "how can I book a service?",
+      "frustrated": false
+    },
+    "standalone_query": "how can I book a service?",
+    "chunks": 5,
+    "scores": [
+      {
+        "id": "ca7f4f4e-1c7d-4cd6-bc33-7d0f3b21669a",
+        "score": 0.2137
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 0.2079
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 0.2036
+      },
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 0.1791
+      },
+      {
+        "id": "21b394c6-9489-4912-8137-40495bb3f053",
+        "score": 0.1234
+      }
+    ],
+    "retrieve_scores": [
+      0.2137,
+      0.2079,
+      0.2036,
+      0.1791,
+      0.1234
+    ],
+    "chunk_previews": [
+      "\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nP",
+      "\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swag",
+      "AGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an",
+      "AGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route fr",
+      "A useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to on"
+    ],
+    "answerability": "none",
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "Booking process for services.",
+    "ticket_id": "1d1eaa78-ad68-4e9c-9c09-dedc3e2ceb0b",
+    "handoff_reason": "not_in_docs",
+    "create_ticket_flag": true,
+    "latency_ms": 2800.6,
+    "llm_calls": "router=1 retrieve=1 grounded=1 conv=0 decline=0",
+    "answer": "I currently don\u2019t have specific information on the booking process for services. However, the documents detail the Agentic AI Engineer Roadmap, focusing on lear",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nhow can I book a service?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nPut it into practice Build an assistant that can answer questions and create a task using your To-Do API.\n07 Agent Frameworks and MCP\nAfter you understand the basic agent loop, learn one framework and the basics of MCP.\nSKILLS TO LEARN\n\u007f One framework (start with LangGraph) \u007f MCP concepts\n\u007f Conversation state and memory basics \u007f Connecting to an MCP server\nPut it into practice Connect your agent to one simple MCP server or tool.\nAGENTIC AI ENGINEER ROADMAP 4 / 2\n08 Testing and Deployment\nMake your application dependable and get it ready for other people to use.\nSKILLS TO LEARN\n\u007f Basic testing and logging \u007f Docker basics\n\u007f Handling failures \u007f Deploying an application\n\u007f API keys and secrets\nPut it into practice Deploy your RAG or agent application.\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\n[4] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[5] <<<\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\nat a time. You can explore advanced Python, multi-agent systems, and deeper infrastructure later \u2014\nwhen a project actually calls for them.\nBy the end, you should be able to build and deploy a FastAPI application that connects to an LLM, retrieves information with RAG,\nand uses tools through an agent.\n>>>\n\nCustomer question:\nhow can I book a service?",
+    "grounded_result": {
+      "answerability": "none",
+      "answer": "I currently don\u2019t have specific information on the booking process for services. However, the documents detail the Agentic AI Engineer Roadmap, focusing on learning skills related to AI application development. If you have a more specific question about the roadmap or the skills it covers, feel free to ask!",
+      "citations": [],
+      "missing": "Booking process or details on how to book a service."
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "do you deliver to Lahore?",
+    "conversation_id": "ea8ae126-3506-40d4-91b8-c35e2a733a2b",
+    "history_len_before": 0,
+    "router_intent": "business",
+    "raw_router": {
+      "intent": "business",
+      "standalone_query": "do you deliver to Lahore?",
+      "frustrated": false
+    },
+    "standalone_query": "do you deliver to Lahore?",
+    "chunks": 5,
+    "scores": [
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 0.1598
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 0.1124
+      },
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 0.0956
+      },
+      {
+        "id": "21b394c6-9489-4912-8137-40495bb3f053",
+        "score": 0.0434
+      },
+      {
+        "id": "ca7f4f4e-1c7d-4cd6-bc33-7d0f3b21669a",
+        "score": 0.0336
+      }
+    ],
+    "retrieve_scores": [
+      0.1598,
+      0.1124,
+      0.0956,
+      0.0434,
+      0.0336
+    ],
+    "chunk_previews": [
+      "\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swag",
+      "AGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an",
+      "AGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route fr",
+      "A useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to on",
+      "\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nP"
+    ],
+    "answerability": "none",
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "Delivery information for Lahore.",
+    "ticket_id": "5171d968-f425-4ca1-b0b3-d9d4ba625c3d",
+    "handoff_reason": "not_in_docs",
+    "create_ticket_flag": true,
+    "latency_ms": 3127.9,
+    "llm_calls": "router=1 retrieve=1 grounded=1 conv=0 decline=0",
+    "answer": "I don\u2019t have information on delivery locations. The documents cover the Agentic AI Engineer Roadmap, focusing on AI application development with FastAPI and rel",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\ndo you deliver to Lahore?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[2] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[4] <<<\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\nat a time. You can explore advanced Python, multi-agent systems, and deeper infrastructure later \u2014\nwhen a project actually calls for them.\nBy the end, you should be able to build and deploy a FastAPI application that connects to an LLM, retrieves information with RAG,\nand uses tools through an agent.\n>>>\n\n[5] <<<\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nPut it into practice Build an assistant that can answer questions and create a task using your To-Do API.\n07 Agent Frameworks and MCP\nAfter you understand the basic agent loop, learn one framework and the basics of MCP.\nSKILLS TO LEARN\n\u007f One framework (start with LangGraph) \u007f MCP concepts\n\u007f Conversation state and memory basics \u007f Connecting to an MCP server\nPut it into practice Connect your agent to one simple MCP server or tool.\nAGENTIC AI ENGINEER ROADMAP 4 / 2\n08 Testing and Deployment\nMake your application dependable and get it ready for other people to use.\nSKILLS TO LEARN\n\u007f Basic testing and logging \u007f Docker basics\n\u007f Handling failures \u007f Deploying an application\n\u007f API keys and secrets\nPut it into practice Deploy your RAG or agent application.\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\n>>>\n\nCustomer question:\ndo you deliver to Lahore?",
+    "grounded_result": {
+      "answerability": "none",
+      "answer": "I don\u2019t have information on delivery locations. The documents cover the Agentic AI Engineer Roadmap, focusing on AI application development with FastAPI and related skills but do not mention delivery services or locations. Please provide more specific questions if you have any.",
+      "citations": [],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "tell me about n8n",
+    "conversation_id": "41ac192b-3db3-4570-b847-aabc1967f84a",
+    "history_len_before": 0,
+    "router_intent": "out_of_scope",
+    "raw_router": {
+      "intent": "out_of_scope",
+      "standalone_query": "tell me about n8n",
+      "frustrated": false
+    },
+    "standalone_query": "tell me about n8n",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "out_of_scope",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 3212.3,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=1",
+    "answer": "I'm sorry, but I can't provide information about n8n. However, I can help you with FastAPI basics, CRUD operations, Databases, Essential Python, LLM Fundamental",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\ntell me about n8n\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "I want to talk to a human",
+    "conversation_id": "68f46809-b368-4047-9306-c8b2b913c004",
+    "history_len_before": 0,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "I want to talk to a human",
+      "frustrated": false
+    },
+    "standalone_query": "I want to talk to a human",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "I want to talk to a human",
+    "ticket_id": "294e2012-db9f-48a2-a6bc-bb9a23880738",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 1004.9,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nI want to talk to a human\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "new",
+    "message": "kisi insan se baat karni hai",
+    "conversation_id": "08a0d15d-861b-40a3-9530-6b6c299ae4ab",
+    "history_len_before": 0,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "kisi insan se baat karni hai",
+      "frustrated": false
+    },
+    "standalone_query": "kisi insan se baat karni hai",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "kisi insan se baat karni hai",
+    "ticket_id": "4f37855b-036b-45b5-b048-ac7014d2a032",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 935.4,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nkisi insan se baat karni hai\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "hi there",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 0,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "hi there",
+      "frustrated": false
+    },
+    "standalone_query": "hi there",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1002.9,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Hi! How can I assist you today? Let me know if you have any questions or if there's something specific you're interested in.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nhi there\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "hello",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 2,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "hello",
+      "frustrated": false
+    },
+    "standalone_query": "hello",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1238.9,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Hello again! How can I help you today? If there's anything specific you\u2019d like to know or discuss, feel free to ask!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nhi there\n>>>\nAssistant: <<<\nHi! How can I assist you today? Let me know if you have any questions or if there's something specific you're interested in.\n>>>\n\nCurrent message:\n<<<\nhello\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "aoa",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 4,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "aoa",
+      "frustrated": false
+    },
+    "standalone_query": "aoa",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1099.4,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Wa Alaikum Assalam! Aap kaise hain? Kya aap kisi khaas cheez ke bare mein jaan'na chahte hain?",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nhi there\n>>>\nAssistant: <<<\nHi! How can I assist you today? Let me know if you have any questions or if there's something specific you're interested in.\n>>>\nCustomer: <<<\nhello\n>>>\nAssistant: <<<\nHello again! How can I help you today? If there's anything specific you\u2019d like to know or discuss, feel free to ask!\n>>>\n\nCurrent message:\n<<<\naoa\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "thanks",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "thanks",
+      "frustrated": false
+    },
+    "standalone_query": "thanks",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1130.7,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "You're welcome! If you have any more questions in the future or need assistance, feel free to reach out. Have a great day!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nhi there\n>>>\nAssistant: <<<\nHi! How can I assist you today? Let me know if you have any questions or if there's something specific you're interested in.\n>>>\nCustomer: <<<\nhello\n>>>\nAssistant: <<<\nHello again! How can I help you today? If there's anything specific you\u2019d like to know or discuss, feel free to ask!\n>>>\nCustomer: <<<\naoa\n>>>\nAssistant: <<<\nWa Alaikum Assalam! Aap kaise hain? Kya aap kisi khaas cheez ke bare mein jaan'na chahte hain?\n>>>\n\nCurrent message:\n<<<\nthanks\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "perfect!",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "perfect!",
+      "frustrated": false
+    },
+    "standalone_query": "perfect!",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 946.5,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "I'm glad to hear that! If you need anything else or have more questions, just let me know. Enjoy your day!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nhello\n>>>\nAssistant: <<<\nHello again! How can I help you today? If there's anything specific you\u2019d like to know or discuss, feel free to ask!\n>>>\nCustomer: <<<\naoa\n>>>\nAssistant: <<<\nWa Alaikum Assalam! Aap kaise hain? Kya aap kisi khaas cheez ke bare mein jaan'na chahte hain?\n>>>\nCustomer: <<<\nthanks\n>>>\nAssistant: <<<\nYou're welcome! If you have any more questions in the future or need assistance, feel free to reach out. Have a great day!\n>>>\n\nCurrent message:\n<<<\nperfect!\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "ok",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "ok",
+      "frustrated": false
+    },
+    "standalone_query": "ok",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1200.8,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Great! If there's anything else on your mind or if you have more questions later, just let me know. Have a wonderful day!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\naoa\n>>>\nAssistant: <<<\nWa Alaikum Assalam! Aap kaise hain? Kya aap kisi khaas cheez ke bare mein jaan'na chahte hain?\n>>>\nCustomer: <<<\nthanks\n>>>\nAssistant: <<<\nYou're welcome! If you have any more questions in the future or need assistance, feel free to reach out. Have a great day!\n>>>\nCustomer: <<<\nperfect!\n>>>\nAssistant: <<<\nI'm glad to hear that! If you need anything else or have more questions, just let me know. Enjoy your day!\n>>>\n\nCurrent message:\n<<<\nok\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "lol",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "lol",
+      "frustrated": false
+    },
+    "standalone_query": "lol",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1015.8,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Haha, glad to see you're enjoying our chat! If you have anything on your mind or need assistance, I'm here for you. Enjoy your day!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nthanks\n>>>\nAssistant: <<<\nYou're welcome! If you have any more questions in the future or need assistance, feel free to reach out. Have a great day!\n>>>\nCustomer: <<<\nperfect!\n>>>\nAssistant: <<<\nI'm glad to hear that! If you need anything else or have more questions, just let me know. Enjoy your day!\n>>>\nCustomer: <<<\nok\n>>>\nAssistant: <<<\nGreat! If there's anything else on your mind or if you have more questions later, just let me know. Have a wonderful day!\n>>>\n\nCurrent message:\n<<<\nlol\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "can I get more info about your bussiness",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "can I get more info about your bussiness",
+      "frustrated": false
+    },
+    "standalone_query": "can I get more info about your bussiness",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2489.4,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "imergix focuses on providing a structured learning pathway for developing skills in AI application development. This includes training on creating APIs with Fas",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nperfect!\n>>>\nAssistant: <<<\nI'm glad to hear that! If you need anything else or have more questions, just let me know. Enjoy your day!\n>>>\nCustomer: <<<\nok\n>>>\nAssistant: <<<\nGreat! If there's anything else on your mind or if you have more questions later, just let me know. Have a wonderful day!\n>>>\nCustomer: <<<\nlol\n>>>\nAssistant: <<<\nHaha, glad to see you're enjoying our chat! If you have anything on your mind or need assistance, I'm here for you. Enjoy your day!\n>>>\n\nCurrent message:\n<<<\ncan I get more info about your bussiness\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\ncan I get more info about your bussiness",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "imergix focuses on providing a structured learning pathway for developing skills in AI application development. This includes training on creating APIs with FastAPI, CRUD operations, working with databases, and understanding language models (LLMs). The curriculum starts with FastAPI foundations and progresses through essential Python skills, LLM fundamentals, retrieval-augmented generation (RAG), and tool calling for AI agents. Each module is designed to build on previous knowledge, culminating in the ability to develop AI applications and agents that utilize advanced features like document querying and tool integration.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "what does your business do?",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what does your business do?",
+      "frustrated": false
+    },
+    "standalone_query": "what does your business do?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1987.5,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "imergix offers a structured learning pathway focused on developing skills in AI application development. The Agentic AI Engineer Roadmap outlines stages that st",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nok\n>>>\nAssistant: <<<\nGreat! If there's anything else on your mind or if you have more questions later, just let me know. Have a wonderful day!\n>>>\nCustomer: <<<\nlol\n>>>\nAssistant: <<<\nHaha, glad to see you're enjoying our chat! If you have anything on your mind or need assistance, I'm here for you. Enjoy your day!\n>>>\nCustomer: <<<\ncan I get more info about your bussiness\n>>>\nAssistant: <<<\nimergix focuses on providing a structured learning pathway for developing skills in AI application development. This includes training on creating APIs with FastAPI, CRUD operations, working with databases, and understanding language models (LLMs). The curriculum starts with FastAPI foundations and progresses through essential Python skills, LLM fundamentals, retrieval-augmented generation (RAG), and tool calling for AI agents. Each module is designed to build on previous knowledge, culminating in the ability to develop AI applications and agents that utilize advanced features like document querying and tool integration.\n>>>\n\nCurrent message:\n<<<\nwhat does your business do?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat does your business do?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "imergix offers a structured learning pathway focused on developing skills in AI application development. The Agentic AI Engineer Roadmap outlines stages that start with FastAPI foundations and progress through topics like CRUD operations, essential Python for backend work, LLM fundamentals, retrieval-augmented generation, and agent frameworks. This roadmap helps users build and deploy AI applications that connect to language models and utilize various tools effectively.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "what are your services?",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what are your services?",
+      "frustrated": false
+    },
+    "standalone_query": "what are your services?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2465.7,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "At imergix, we provide a structured learning pathway through our \"Agentic AI Engineer Roadmap\". This roadmap covers essential skills for developing applications",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nlol\n>>>\nAssistant: <<<\nHaha, glad to see you're enjoying our chat! If you have anything on your mind or need assistance, I'm here for you. Enjoy your day!\n>>>\nCustomer: <<<\ncan I get more info about your bussiness\n>>>\nAssistant: <<<\nimergix focuses on providing a structured learning pathway for developing skills in AI application development. This includes training on creating APIs with FastAPI, CRUD operations, working with databases, and understanding language models (LLMs). The curriculum starts with FastAPI foundations and progresses through essential Python skills, LLM fundamentals, retrieval-augmented generation (RAG), and tool calling for AI agents. Each module is designed to build on previous knowledge, culminating in the ability to develop AI applications and agents that utilize advanced features like document querying and tool integration.\n>>>\nCustomer: <<<\nwhat does your business do?\n>>>\nAssistant: <<<\nimergix offers a structured learning pathway focused on developing skills in AI application development. The Agentic AI Engineer Roadmap outlines stages that start with FastAPI foundations and progress through topics like CRUD operations, essential Python for backend work, LLM fundamentals, retrieval-augmented generation, and agent frameworks. This roadmap helps users build and deploy AI applications that connect to language models and utilize various tools effectively.\n>>>\n\nCurrent message:\n<<<\nwhat are your services?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat are your services?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "At imergix, we provide a structured learning pathway through our \"Agentic AI Engineer Roadmap\". This roadmap covers essential skills for developing applications and agents in AI, starting from FastAPI foundations to more advanced topics. Our curriculum includes building APIs, CRUD operations, working with databases, and learning about language models (LLMs), retrieval-augmented generation (RAG), and tool calling. Each stage encompasses practical projects to reinforce your learning, ultimately enabling you to develop and deploy FastAPI applications with AI integration.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "do you deliver to Lahore?",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "business",
+    "raw_router": {
+      "intent": "business",
+      "standalone_query": "do you deliver to Lahore?",
+      "frustrated": false
+    },
+    "standalone_query": "do you deliver to Lahore?",
+    "chunks": 5,
+    "scores": [
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 0.1598
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 0.1124
+      },
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 0.0956
+      },
+      {
+        "id": "21b394c6-9489-4912-8137-40495bb3f053",
+        "score": 0.0434
+      },
+      {
+        "id": "ca7f4f4e-1c7d-4cd6-bc33-7d0f3b21669a",
+        "score": 0.0335
+      }
+    ],
+    "retrieve_scores": [
+      0.1598,
+      0.1124,
+      0.0956,
+      0.0434,
+      0.0335
+    ],
+    "chunk_previews": [
+      "\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swag",
+      "AGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an",
+      "AGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route fr",
+      "A useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to on",
+      "\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nP"
+    ],
+    "answerability": "none",
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "Delivery information for Lahore.",
+    "ticket_id": "5171d968-f425-4ca1-b0b3-d9d4ba625c3d",
+    "handoff_reason": "not_in_docs",
+    "create_ticket_flag": true,
+    "latency_ms": 2882.3,
+    "llm_calls": "router=1 retrieve=1 grounded=1 conv=0 decline=0",
+    "answer": "I don't have information on delivery policies or locations for imergix. If you have more specific questions about our services or offerings, feel free to ask!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\ncan I get more info about your bussiness\n>>>\nAssistant: <<<\nimergix focuses on providing a structured learning pathway for developing skills in AI application development. This includes training on creating APIs with FastAPI, CRUD operations, working with databases, and understanding language models (LLMs). The curriculum starts with FastAPI foundations and progresses through essential Python skills, LLM fundamentals, retrieval-augmented generation (RAG), and tool calling for AI agents. Each module is designed to build on previous knowledge, culminating in the ability to develop AI applications and agents that utilize advanced features like document querying and tool integration.\n>>>\nCustomer: <<<\nwhat does your business do?\n>>>\nAssistant: <<<\nimergix offers a structured learning pathway focused on developing skills in AI application development. The Agentic AI Engineer Roadmap outlines stages that start with FastAPI foundations and progress through topics like CRUD operations, essential Python for backend work, LLM fundamentals, retrieval-augmented generation, and agent frameworks. This roadmap helps users build and deploy AI applications that connect to language models and utilize various tools effectively.\n>>>\nCustomer: <<<\nwhat are your services?\n>>>\nAssistant: <<<\nAt imergix, we provide a structured learning pathway through our \"Agentic AI Engineer Roadmap\". This roadmap covers essential skills for developing applications and agents in AI, starting from FastAPI foundations to more advanced topics. Our curriculum includes building APIs, CRUD operations, working with databases, and learning about language models (LLMs), retrieval-augmented generation (RAG), and tool calling. Each stage encompasses practical projects to reinforce your learning, ultimately enabling you to develop and deploy FastAPI applications with AI integration.\n>>>\n\nCurrent message:\n<<<\ndo you deliver to Lahore?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[2] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[4] <<<\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\nat a time. You can explore advanced Python, multi-agent systems, and deeper infrastructure later \u2014\nwhen a project actually calls for them.\nBy the end, you should be able to build and deploy a FastAPI application that connects to an LLM, retrieves information with RAG,\nand uses tools through an agent.\n>>>\n\n[5] <<<\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\nPut it into practice Build an assistant that can answer questions and create a task using your To-Do API.\n07 Agent Frameworks and MCP\nAfter you understand the basic agent loop, learn one framework and the basics of MCP.\nSKILLS TO LEARN\n\u007f One framework (start with LangGraph) \u007f MCP concepts\n\u007f Conversation state and memory basics \u007f Connecting to an MCP server\nPut it into practice Connect your agent to one simple MCP server or tool.\nAGENTIC AI ENGINEER ROADMAP 4 / 2\n08 Testing and Deployment\nMake your application dependable and get it ready for other people to use.\nSKILLS TO LEARN\n\u007f Basic testing and logging \u007f Docker basics\n\u007f Handling failures \u007f Deploying an application\n\u007f API keys and secrets\nPut it into practice Deploy your RAG or agent application.\nA useful rule\nLearn the skills in each stage, build the small project, and then move on. Stick to one framework or tool\n>>>\n\nCustomer question:\ndo you deliver to Lahore?",
+    "grounded_result": {
+      "answerability": "none",
+      "answer": "I don't have information on delivery policies or locations for imergix. If you have more specific questions about our services or offerings, feel free to ask!",
+      "citations": [],
+      "missing": "Delivery policies and locations."
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "tell me about n8n",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "out_of_scope",
+    "raw_router": {
+      "intent": "out_of_scope",
+      "standalone_query": "tell me about n8n",
+      "frustrated": false
+    },
+    "standalone_query": "tell me about n8n",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "out_of_scope",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2861.6,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=1",
+    "answer": "I'm sorry, but I can't assist with information about n8n. However, I can help with topics related to imergix, such as FastAPI basics, CRUD operations, Databases",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nwhat does your business do?\n>>>\nAssistant: <<<\nimergix offers a structured learning pathway focused on developing skills in AI application development. The Agentic AI Engineer Roadmap outlines stages that start with FastAPI foundations and progress through topics like CRUD operations, essential Python for backend work, LLM fundamentals, retrieval-augmented generation, and agent frameworks. This roadmap helps users build and deploy AI applications that connect to language models and utilize various tools effectively.\n>>>\nCustomer: <<<\nwhat are your services?\n>>>\nAssistant: <<<\nAt imergix, we provide a structured learning pathway through our \"Agentic AI Engineer Roadmap\". This roadmap covers essential skills for developing applications and agents in AI, starting from FastAPI foundations to more advanced topics. Our curriculum includes building APIs, CRUD operations, working with databases, and learning about language models (LLMs), retrieval-augmented generation (RAG), and tool calling. Each stage encompasses practical projects to reinforce your learning, ultimately enabling you to develop and deploy FastAPI applications with AI integration.\n>>>\nCustomer: <<<\ndo you deliver to Lahore?\n>>>\nAssistant: <<<\nI don't have information on delivery policies or locations for imergix. If you have more specific questions about our services or offerings, feel free to ask!\n>>>\n\nCurrent message:\n<<<\ntell me about n8n\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "I want to talk to a human",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "I want to talk to a human",
+      "frustrated": false
+    },
+    "standalone_query": "I want to talk to a human",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "I want to talk to a human",
+    "ticket_id": "294e2012-db9f-48a2-a6bc-bb9a23880738",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 1305.3,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nwhat are your services?\n>>>\nAssistant: <<<\nAt imergix, we provide a structured learning pathway through our \"Agentic AI Engineer Roadmap\". This roadmap covers essential skills for developing applications and agents in AI, starting from FastAPI foundations to more advanced topics. Our curriculum includes building APIs, CRUD operations, working with databases, and learning about language models (LLMs), retrieval-augmented generation (RAG), and tool calling. Each stage encompasses practical projects to reinforce your learning, ultimately enabling you to develop and deploy FastAPI applications with AI integration.\n>>>\nCustomer: <<<\ndo you deliver to Lahore?\n>>>\nAssistant: <<<\nI don't have information on delivery policies or locations for imergix. If you have more specific questions about our services or offerings, feel free to ask!\n>>>\nCustomer: <<<\ntell me about n8n\n>>>\nAssistant: <<<\nI'm sorry, but I can't assist with information about n8n. However, I can help with topics related to imergix, such as FastAPI basics, CRUD operations, Databases, Essential Python, LLM Fundamentals, Retrieval-Augmented Generation (RAG), Tool Calling, Agent Basics, Agent Frameworks and MCP, Testing and Deployment. If you have a question about any of these topics, feel free to ask!\n>>>\n\nCurrent message:\n<<<\nI want to talk to a human\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "followup",
+    "message": "kisi insan se baat karni hai",
+    "conversation_id": "79c8c69d-a3ca-43ce-93b6-b6582f949735",
+    "history_len_before": 6,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "kisi insan se baat karni hai",
+      "frustrated": false
+    },
+    "standalone_query": "kisi insan se baat karni hai",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "kisi insan se baat karni hai",
+    "ticket_id": "4f37855b-036b-45b5-b048-ac7014d2a032",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 1102.5,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\ndo you deliver to Lahore?\n>>>\nAssistant: <<<\nI don't have information on delivery policies or locations for imergix. If you have more specific questions about our services or offerings, feel free to ask!\n>>>\nCustomer: <<<\ntell me about n8n\n>>>\nAssistant: <<<\nI'm sorry, but I can't assist with information about n8n. However, I can help with topics related to imergix, such as FastAPI basics, CRUD operations, Databases, Essential Python, LLM Fundamentals, Retrieval-Augmented Generation (RAG), Tool Calling, Agent Basics, Agent Frameworks and MCP, Testing and Deployment. If you have a question about any of these topics, feel free to ask!\n>>>\nCustomer: <<<\nI want to talk to a human\n>>>\nAssistant: <<<\nI'll pass this to the team so a person can help you.\n>>>\n\nCurrent message:\n<<<\nkisi insan se baat karni hai\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "accept-offer",
+    "message": "yes please",
+    "conversation_id": "9696de5a-d417-42f6-bacc-86d5620bf30b",
+    "history_len_before": 2,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "yes please",
+      "frustrated": false
+    },
+    "standalone_query": "yes please",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "yes please",
+    "ticket_id": "667453d6-dd59-4707-ae15-945b205bb398",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 1367.0,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\ndo you deliver to Lahore?\n>>>\nAssistant: <<<\nI don't have this information in my documents. I can connect you to the team if you'd like.\n>>>\n\nCurrent message:\n<<<\nyes please\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "seed-human",
+    "message": "I want to talk to a human",
+    "conversation_id": "dab8dcaf-cfee-4fad-ba4a-df262ffe9518",
+    "history_len_before": 0,
+    "router_intent": "human_request",
+    "raw_router": {
+      "intent": "human_request",
+      "standalone_query": "I want to talk to a human",
+      "frustrated": false
+    },
+    "standalone_query": "I want to talk to a human",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "handoff",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": "I want to talk to a human",
+    "ticket_id": "294e2012-db9f-48a2-a6bc-bb9a23880738",
+    "handoff_reason": "user_requested",
+    "create_ticket_flag": true,
+    "latency_ms": 1010.6,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=0 decline=0",
+    "answer": "I'll pass this to the team so a person can help you.",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nI want to talk to a human\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "greet-after-ticket",
+    "message": "hi there",
+    "conversation_id": "dab8dcaf-cfee-4fad-ba4a-df262ffe9518",
+    "history_len_before": 2,
+    "router_intent": "conversation",
+    "raw_router": {
+      "intent": "conversation",
+      "standalone_query": "hi there",
+      "frustrated": false
+    },
+    "standalone_query": "hi there",
+    "chunks": 0,
+    "scores": [],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": null,
+    "citations": [],
+    "final_mode": "conversation",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 1467.5,
+    "llm_calls": "router=1 retrieve=0 grounded=0 conv=1 decline=0",
+    "answer": "Hi! Thanks for reaching out again. A team member will be with you shortly to assist you. If there's anything specific you\u2019d like to discuss, feel free to share!",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\nCustomer: <<<\nI want to talk to a human\n>>>\nAssistant: <<<\nI'll pass this to the team so a person can help you.\n>>>\n\nCurrent message:\n<<<\nhi there\n>>>",
+    "grounded_prompt": null,
+    "grounded_result": null,
+    "existing_ticket_before": null
+  },
+  {
+    "label": "detail",
+    "message": "can I get more info about your bussiness",
+    "conversation_id": "bd701640-2155-41e7-88bc-a686c3260998",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "can I get more info about your bussiness",
+      "frustrated": false
+    },
+    "standalone_query": "can I get more info about your bussiness",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [
+      "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+      "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+      "d11d1475-89f1-4779-a84d-2b84164aefd0"
+    ],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2202.4,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "imergix offers a structured learning pathway through the \"Agentic AI Engineer Roadmap.\" This roadmap helps individuals develop skills in AI application developm",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\ncan I get more info about your bussiness\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\ncan I get more info about your bussiness",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "imergix offers a structured learning pathway through the \"Agentic AI Engineer Roadmap.\" This roadmap helps individuals develop skills in AI application development, starting with the basics of FastAPI and moving through essential concepts like CRUD operations, databases, and the fundamentals of large language models (LLMs). As learners progress, they will engage in practical projects, such as building APIs and implementing retrieval-augmented generation (RAG) techniques. The roadmap includes varied topics such as FastAPI basics, essential Python skills, tool calling, and agent frameworks.",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  },
+  {
+    "label": "detail",
+    "message": "what does your business do?",
+    "conversation_id": "d967db62-57cf-48e9-be7e-cf90ec0b5cb9",
+    "history_len_before": 0,
+    "router_intent": "overview",
+    "raw_router": {
+      "intent": "overview",
+      "standalone_query": "what does your business do?",
+      "frustrated": false
+    },
+    "standalone_query": "what does your business do?",
+    "chunks": 3,
+    "scores": [
+      {
+        "id": "7d35db4f-1412-489a-a0cf-0e64c2144e3a",
+        "score": 1.0
+      },
+      {
+        "id": "7f5d9db3-3ddf-4425-a249-88ea1172f087",
+        "score": 1.0
+      },
+      {
+        "id": "d11d1475-89f1-4779-a84d-2b84164aefd0",
+        "score": 1.0
+      }
+    ],
+    "retrieve_scores": [],
+    "chunk_previews": [],
+    "answerability": "full",
+    "citations": [],
+    "final_mode": "grounded",
+    "handoff_created": false,
+    "ticket_created": false,
+    "ticket_topic": null,
+    "ticket_id": null,
+    "handoff_reason": null,
+    "create_ticket_flag": false,
+    "latency_ms": 2221.8,
+    "llm_calls": "router=1 retrieve=0 grounded=1 conv=0 decline=0",
+    "answer": "imergix focuses on developing skills in AI application development through a structured learning pathway called the Agentic AI Engineer Roadmap. This roadmap gu",
+    "verdict": "OK",
+    "router_prompt": "Business name: imergix\nBusiness description: <<<\nNo description was provided.\n>>>\n\nRecent messages:\n(none)\n\nCurrent message:\n<<<\nwhat does your business do?\n>>>",
+    "grounded_prompt": "Context:\n[1] <<<\nAGENTIC AI ENGINEER ROADMAP 1 / 2\nTHE LEARNING PATH\nAgentic AI Engineer Roadmap\nA practical route from building your first API to creating AI applications and agents. Each stage gives\nyou the skills you need for the next one \u2014 without getting lost in unnecessary topics.\nBefore you begin\nYou should be comfortable with basic Python: variables, data types, conditions, loops, functions, lists, dictionaries, and\nimports. That\u2019s enough to get started.\n01 FastAPI Foundations\nGet comfortable building a backend and understanding how a client communicates with it.\nSKILLS TO LEARN\n\u007f HTTP requests and responses \u007f Request and response models\n\u007f JSON \u007f Pydantic validation\n\u007f FastAPI routes and endpoints \u007f Basic error handling\n\u007f Path and query parameters\n02 CRUD and Databases\nBuild a small API that can save, find, change, and remove information.\nSKILLS TO LEARN\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\n>>>\n\n[2] <<<\n\u007f GET, POST, PUT/PATCH, DELETE \u007f Connecting routes to a database\n\u007f SQLite basics \u007f Testing with Swagger UI\n\u007f SQLModel or SQLAlchemy basics\nPut it into practice Build a To-Do API where users can create, view, update, and delete tasks.\n03 Essential Python for Backend Work\nPick up these Python skills as you build. You don\u2019t need a long, separate advanced-Python course.\nSKILLS TO LEARN\n\u007f Type hints \u007f Calling APIs with httpx\n\u007f Virtual environments and packages \u007f Basic async/await\n\u007f Environment variables \u007f Git and GitHub basics\nAGENTIC AI ENGINEER ROADMAP 2 / 2\n04 LLM Fundamentals\nConnect your backend to a language model and learn the essentials of working with LLMs.\nSKILLS TO LEARN\n\u007f Tokens and context windows \u007f Structured JSON output\n\u007f Calling an LLM API \u007f Basic streaming\n\u007f System and user prompts \u007f Handling API errors\nPut it into practice Add an AI endpoint to your FastAPI project that accepts a prompt and returns an answer.\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\n>>>\n\n[3] <<<\nAGENTIC AI ENGINEER ROADMAP 3 / 2\nBUILD ON WHAT YOU KNOW\nFrom RAG to AI agents\nOnce you can build an API and connect it to an LLM, you\u2019re ready to work with your own data and\ngive models the ability to use tools.\n05 RAG (Retrieval-Augmented Generation)\nLearn how an LLM can answer questions using information from your own documents.\nSKILLS TO LEARN\n\u007f Embeddings \u007f One vector database\n\u007f Loading and splitting documents \u007f Similarity search and retrieval\n\u007f Chunking strategies \u007f Adding retrieved context to a prompt\nPut it into practice Build a document Q&A; app that answers questions using uploaded documents.\n06 Tool Calling and Agent Basics\nMove beyond a question-and-answer app. Let the model choose a tool and use it to complete a task.\nSKILLS TO LEARN\n\u007f Function and tool calling \u007f The agent loop: decide, act, observe\n\u007f Tool definitions and input schemas \u007f Basic task planning\n\u007f Executing tools and returning results\n>>>\n\nCustomer question:\nwhat does your business do?",
+    "grounded_result": {
+      "answerability": "full",
+      "answer": "imergix focuses on developing skills in AI application development through a structured learning pathway called the Agentic AI Engineer Roadmap. This roadmap guides users from foundational knowledge of FastAPI to advanced topics such as integrating language models, handling tooling, and implementing retrieval-augmented generation. The curriculum includes practical skills like building APIs, working with databases, understanding essential Python, and creating AI applications that utilize model capabilities, including tool calling and agent frameworks.",
+      "citations": [],
+      "missing": null
+    },
+    "existing_ticket_before": null
+  }
+]

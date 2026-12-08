@@ -25,6 +25,11 @@ def _route(intent: str, question: str) -> Route:
     return Route(intent=intent, standalone_query=question)  # type: ignore[arg-type]
 
 
+def _yield_talk(text: str, outcome: list[str]):
+    outcome.append(text)
+    yield text
+
+
 def test_stream_greeting_sends_the_answer_then_done(
     client: TestClient,
     business: Business,
@@ -36,8 +41,8 @@ def test_stream_greeting_sends_the_answer_then_done(
         lambda *args, **kwargs: (_route("conversation", "hi"), None),
     )
     monkeypatch.setattr(
-        "app.services.rag.pipeline.generate_conversation_reply",
-        lambda business_name, question: "Hello. How can I help?",
+        "app.services.rag.pipeline.stream_conversation_reply",
+        lambda context, outcome: _yield_talk("Hello. How can I help?", outcome),
     )
 
     with client.stream(
@@ -51,18 +56,20 @@ def test_stream_greeting_sends_the_answer_then_done(
 
     assert "event: status" in body
     assert "event: delta" in body
-    assert "Hello. How can I help?" in body
+    assert "event: replace" in body
     done = _done_payload(body)
     assert done["mode"] == "conversation"
-    assert done["answer"] == "Hello. How can I help?"
+    assert done["answer"] == "Hello."
 
     db.expire_all()
     messages = db.exec(
-        select(Message).where(Message.conversation_id == UUID(str(done["conversation_id"])))
+        select(Message)
+        .where(Message.conversation_id == UUID(str(done["conversation_id"])))
+        .order_by(Message.created_at, Message.id)
     ).all()
     assert [(message.role, message.content) for message in messages] == [
         (MessageRole.USER, "hi there"),
-        (MessageRole.ASSISTANT, "Hello. How can I help?"),
+        (MessageRole.ASSISTANT, "Hello."),
     ]
 
 

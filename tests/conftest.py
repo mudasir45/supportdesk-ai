@@ -3,18 +3,44 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, col, delete, select
+from sqlmodel import Session
 
 from app.db.database import engine
-from app.db.models import (
-    Business,
-    Conversation,
-    Document,
-    DocumentChunk,
-    HandoffTicket,
-    Message,
-)
+from app.db.models import Business
 from app.main import app
+from app.services.businesses import delete_business_records
+from app.services.rag.limits import reset_rate_limits
+
+
+@pytest.fixture(autouse=True)
+def _stub_ticket_topic(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "app.services.tickets.label_ticket_topic",
+        lambda question: question.strip()[:40] or "Question",
+    )
+    monkeypatch.setattr(
+        "app.services.rag.talk.generate_ticket_note",
+        lambda **kwargs: (
+            "The team will review this."
+            if not kwargs.get("has_email")
+            else "The team will write back using the address you left."
+        ),
+    )
+    monkeypatch.setattr(
+        "app.api.chat.generate_ticket_note",
+        lambda **kwargs: (
+            "The team will review this."
+            if not kwargs.get("has_email")
+            else "The team will write back using the address you left."
+        ),
+    )
+
+
+@pytest.fixture(autouse=True)
+def _clear_chat_rate_limits() -> Iterator[None]:
+    reset_rate_limits()
+    yield
+    reset_rate_limits()
 
 
 @pytest.fixture
@@ -30,26 +56,8 @@ def db() -> Iterator[Session]:
 
 
 def delete_business(session: Session, business_id) -> None:
-    conversation_ids = list(
-        session.exec(
-            select(Conversation.id).where(Conversation.business_id == business_id)
-        ).all()
-    )
-    if conversation_ids:
-        session.exec(
-            delete(HandoffTicket).where(
-                col(HandoffTicket.conversation_id).in_(conversation_ids)
-            )
-        )
-        session.exec(
-            delete(Message).where(col(Message.conversation_id).in_(conversation_ids))
-        )
-        session.exec(
-            delete(Conversation).where(col(Conversation.id).in_(conversation_ids))
-        )
-    session.exec(delete(DocumentChunk).where(DocumentChunk.business_id == business_id))
-    session.exec(delete(Document).where(Document.business_id == business_id))
-    session.exec(delete(Business).where(Business.id == business_id))
+    session.expire_all()
+    delete_business_records(session, business_id)
     session.commit()
 
 
@@ -63,7 +71,8 @@ def business(db: Session) -> Iterator[Business]:
     db.add(row)
     db.commit()
     db.refresh(row)
+    business_id = row.id
     try:
         yield row
     finally:
-        delete_business(db, row.id)
+        delete_business(db, business_id)

@@ -1,22 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import { ApiError, listBusinesses } from "@/lib/api";
+import { BusinessSettings } from "@/components/business-settings";
 import { DocumentsPanel } from "@/components/documents-panel";
 import { EmbedPanel } from "@/components/embed-panel";
 import { TicketsPanel } from "@/components/tickets-panel";
 
-type Tab = "documents" | "tickets" | "embed";
+type Tab = "documents" | "tickets" | "embed" | "settings";
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "documents", label: "Documents" },
   { id: "tickets", label: "Tickets" },
   { id: "embed", label: "Embed" },
+  { id: "settings", label: "Settings" },
 ];
 
 export function BusinessDashboard({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const router = useRouter();
   const [loaded, setLoaded] = useState<{
     id: string;
     name: string | null;
@@ -104,6 +108,15 @@ export function BusinessDashboard({ params }: { params: Promise<{ id: string }> 
       {tab === "documents" ? <DocumentsPanel businessId={id} /> : null}
       {tab === "tickets" ? <TicketsPanel businessId={id} /> : null}
       {tab === "embed" ? <EmbedPanel businessId={id} /> : null}
+      {tab === "settings" ? (
+        <BusinessSettings
+          businessId={id}
+          onRenamed={(name) =>
+            setLoaded({ id, name, missing: false, error: null })
+          }
+          onDeleted={() => router.push("/businesses")}
+        />
+      ) : null}
     </div>
   );
 }

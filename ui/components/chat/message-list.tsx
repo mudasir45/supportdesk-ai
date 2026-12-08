@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { FeedbackRating } from "@/lib/api";
+import { hasFollowupNote } from "@/lib/chat-presentation";
 import type { ChatTurn } from "@/lib/chat-session";
 import { AssistantTurn } from "@/components/chat/assistant-turn";
 import { EmptyThread } from "@/components/chat/empty-thread";
@@ -17,6 +18,10 @@ export function MessageList({
   prompts,
   onPrompt,
   onRate,
+  businessId,
+  conversationId,
+  onContactSaved,
+  onDismissNote,
 }: {
   turns: ChatTurn[];
   sending: boolean;
@@ -27,6 +32,10 @@ export function MessageList({
   prompts: string[];
   onPrompt: (prompt: string) => void;
   onRate: (messageId: string, rating: FeedbackRating) => Promise<void>;
+  businessId: string;
+  conversationId?: string;
+  onContactSaved: (turnId: string) => void;
+  onDismissNote: (turnId: string) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -86,9 +95,10 @@ export function MessageList({
   }
 
   const showEmpty = hydrated && turns.length === 0 && !sending;
+  const latestFollowupId = [...turns].reverse().find((turn) => hasFollowupNote(turn))?.id;
 
   return (
-    <div className="relative min-h-0 flex-1">
+    <div className="flex min-h-0 flex-1 flex-col">
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {live}
       </div>
@@ -97,7 +107,7 @@ export function MessageList({
         onScroll={onScroll}
         aria-label="Conversation"
         aria-busy={sending}
-        className="chat-scroll absolute inset-0 overflow-y-auto"
+        className="chat-scroll min-h-0 flex-1 overflow-y-auto"
       >
         <div
           className={`mx-auto flex w-full max-w-3xl flex-col gap-7 px-4 py-8 ${
@@ -137,19 +147,26 @@ export function MessageList({
                 }
                 onCite={(sourceIndex) => cite(turn.id, sourceIndex)}
                 onRate={onRate}
+                businessId={businessId}
+                conversationId={conversationId}
+                offerEmail={turn.id === latestFollowupId && turn.offerEmail !== false}
+                onContactSaved={() => onContactSaved(turn.id)}
+                onDismissNote={() => onDismissNote(turn.id)}
               />
             ),
           )}
         </div>
       </div>
       {away ? (
-        <button
-          type="button"
-          onClick={jump}
-          className="absolute bottom-3 left-1/2 h-9 -translate-x-1/2 rounded-full border border-line bg-surface px-3 text-xs text-ink shadow-[0_10px_24px_-12px_rgba(18,24,32,0.45)]"
-        >
-          Jump to latest
-        </button>
+        <div className="flex shrink-0 justify-center px-4 py-1.5">
+          <button
+            type="button"
+            onClick={jump}
+            className="h-8 rounded-full border border-line bg-surface px-3 text-xs text-ink"
+          >
+            Jump to latest
+          </button>
+        </div>
       ) : null}
     </div>
   );

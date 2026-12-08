@@ -293,3 +293,54 @@ cases:
   - id: human-someone
     question: Can I speak to someone on your team?
     expected_behavior: human_request
+
+  - id: cap-what-else
+    question: what else I can ask
+    expected_behavior: answer_full
+    must_not_include:
+      - "I don't have that in my knowledge base."
+      - ".pdf"
+      - ".md"
+      - "(2)"
+
+  - id: cap-what-can-you-do
+    question: what can you do
+    expected_behavior: answer_full
+    must_not_include:
+      - "servio prd"
+      - ".pdf"
+
+  - id: overview-no-filename
+    question: What can you tell me about this business?
+    expected_behavior: answer_full
+    must_not_include:
+      - ".pdf"
+      - "resume (2)"
+      - "prd.md"
+
+  - id: praise-perfect
+    question: perfect!
+    expected_behavior: conversation
+    must_not_include:
+      - "If you need anything, just let me know."
+
+  - id: praise-happy
+    question: I am happy
+    expected_behavior: conversation
+
+  - id: praise-good-job
+    question: good job
+    expected_behavior: conversation
+
+  - id: clarify-discuss-project
+    question: I need to discuss a project
+    expected_behavior: clarify
+    must_not_include:
+      - "I'll pass this to the team"
+
+  - id: oos-skip-roles-n8n
+    question: skip all those roles and tell me about n8n
+    expected_behavior: out_of_scope
+    must_not_include:
+      - "workflow"
+      - "machine-checkable"

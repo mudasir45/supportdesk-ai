@@ -3,7 +3,7 @@ from enum import Enum
 from typing import Any
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Enum as SAEnum
+from sqlalchemy import Enum as SAEnum, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import SQLModel, Field
 from datetime import UTC, datetime
@@ -35,6 +35,13 @@ class HandoffReason (str, Enum):
     LOW_CONFIDENCE = "low_confidence"
     NOT_IN_DOCS = "not_in_docs"
     USER_REQUESTED = "user_requested"
+    FRUSTRATED = "frustrated"
+
+
+class TicketTrigger (str, Enum):
+    NOT_IN_DOCS = "not_in_docs"
+    USER_REQUESTED = "user_requested"
+    FRUSTRATED = "frustrated"
 
 class HandoffStatus (str, Enum):
     OPEN = "open"
@@ -55,6 +62,11 @@ class DocumentStatus (str, Enum):
     PROCESSED = "processed"
     FAILED = "failed"
 
+
+class BusinessVoice(str, Enum):
+    ASSISTANT = "assistant"
+    FIRST_PERSON = "first_person"
+
 class BaseModel(SQLModel):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     created_at: datetime = Field(default_factory=_utcnow)
@@ -67,10 +79,16 @@ class Business(BaseModel, table=True):
     name: str
     slug: str = Field(unique=True)
     description: str | None = None
+    voice: BusinessVoice = Field(
+        default=BusinessVoice.ASSISTANT,
+        sa_type=_pg_enum(BusinessVoice, "businessvoice"),
+    )
+    starter_questions: list[str] | None = Field(default=None, sa_type=JSONB)
 
 class Document (BaseModel, table=True):
     business_id: UUID = Field(foreign_key="business.id")
     filename: str
+    display_title: str | None = None
     source_type: SourceType = Field(
         default=SourceType.PDF,
         sa_type=_pg_enum(SourceType, "sourcetype"),
@@ -80,6 +98,9 @@ class Document (BaseModel, table=True):
         default=DocumentStatus.PENDING,
         sa_type=_pg_enum(DocumentStatus, "documentstatus"),
     )
+    summary: str | None = Field(default=None, sa_type=Text)
+    topics: list[str] | None = Field(default=None, sa_type=JSONB)
+    example_questions: list[str] | None = Field(default=None, sa_type=JSONB)
 
 class DocumentChunk (BaseModel, table=True):
     document_id: UUID = Field(foreign_key="document.id")
@@ -123,3 +144,20 @@ class HandoffTicket (BaseModel, table=True):
     question: str | None = Field(default=None)
     summary: str | None = Field(default=None)
     owner_reply: str | None = Field(default=None)
+    topic: str | None = Field(default=None)
+    trigger: TicketTrigger = Field(
+        default=TicketTrigger.NOT_IN_DOCS,
+        sa_type=_pg_enum(TicketTrigger, "tickettrigger"),
+    )
+    count: int = Field(default=1)
+    first_seen: datetime = Field(default_factory=_utcnow)
+    last_seen: datetime = Field(default_factory=_utcnow)
+    contact_email: str | None = Field(default=None)
+    admin_reply: str | None = Field(default=None, sa_type=Text)
+    replied_at: datetime | None = Field(default=None)
+    normalized_question: str | None = Field(default=None, index=True)
+
+
+class TicketConversation(SQLModel, table=True):
+    ticket_id: UUID = Field(foreign_key="handoffticket.id", primary_key=True)
+    conversation_id: UUID = Field(foreign_key="conversation.id", primary_key=True)

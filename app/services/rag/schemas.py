@@ -2,9 +2,23 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-Intent = Literal["conversation", "business", "human_request", "out_of_scope"]
-Answerability = Literal["full", "partial", "none"]
-Mode = Literal["conversation", "out_of_scope", "grounded", "partial", "handoff"]
+Intent = Literal[
+    "conversation",
+    "business",
+    "overview",
+    "human_request",
+    "out_of_scope",
+    "clarify",
+]
+Answerability = Literal["full", "partial", "none", "unrelated"]
+Mode = Literal[
+    "conversation",
+    "out_of_scope",
+    "grounded",
+    "partial",
+    "handoff",
+    "clarify",
+]
 
 
 class ChatTurn(BaseModel):
@@ -15,6 +29,7 @@ class ChatTurn(BaseModel):
 class Route(BaseModel):
     intent: Intent
     standalone_query: str
+    frustrated: bool = False
 
 
 class GenerationResult(BaseModel):

@@ -9,6 +9,7 @@ Behavior = Literal[
     "conversation",
     "out_of_scope",
     "human_request",
+    "clarify",
 ]
 
 

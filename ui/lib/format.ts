@@ -1,3 +1,9 @@
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export function formatTimestamp(value: string | null): string {
   if (!value) return "Unknown time";
   const date = new Date(value);
@@ -12,6 +18,7 @@ const HANDOFF_REASONS: Record<string, string> = {
   low_confidence: "Low confidence",
   not_in_docs: "Not in documents",
   user_requested: "Requested by customer",
+  frustrated: "Customer was frustrated",
 };
 
 export function handoffReasonLabel(reason: string): string {

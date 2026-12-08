@@ -20,6 +20,7 @@ export function ThreadHeader({
   switchName,
   onCancelSwitch,
   onConfirmSwitch,
+  hideDocumentLine = false,
 }: {
   businessName: string;
   businesses?: Business[];
@@ -35,6 +36,7 @@ export function ThreadHeader({
   switchName: string | null;
   onCancelSwitch?: () => void;
   onConfirmSwitch?: () => void;
+  hideDocumentLine?: boolean;
 }) {
   const stayRef = useRef<HTMLButtonElement>(null);
   const keepRef = useRef<HTMLButtonElement>(null);
@@ -72,7 +74,9 @@ export function ThreadHeader({
               {businessName || "Chat"}
             </h1>
           )}
-          <p className="truncate text-sm text-muted">{documentLine}</p>
+          {!hideDocumentLine ? (
+            <p className="truncate text-sm text-muted">{documentLine}</p>
+          ) : null}
         </div>
         <button
           type="button"
@@ -118,7 +122,7 @@ export function ThreadHeader({
       {confirmNew ? (
         <div role="region" aria-label="Confirm new chat" className="border-t border-line px-4 py-3">
           <p className="text-sm leading-6">
-            Start a new chat with {businessName}? This one is removed from the session.
+            Start a new chat with {businessName}? This one is removed from this browser.
           </p>
           {sending ? (
             <p className="mt-1 text-sm text-muted">The reply in progress will not be added.</p>

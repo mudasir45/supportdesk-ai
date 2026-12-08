@@ -5,16 +5,12 @@ export function modeLabel(
   mode: ChatMode | undefined,
   fromTeam = false,
 ): string | null {
-  if (fromTeam) return "Team reply";
+  if (fromTeam) return "From the team";
   switch (mode) {
-    case "conversation":
-      return "General reply";
     case "out_of_scope":
       return "Outside this business";
     case "partial":
       return "Partly from the documents";
-    case "handoff":
-      return "Passed to the team";
     default:
       return null;
   }
@@ -22,6 +18,13 @@ export function modeLabel(
 
 export function hasTeamReply(turns: ChatTurn[]): boolean {
   return turns.some((turn) => turn.role === "assistant" && turn.fromTeam);
+}
+
+export function hasFollowupNote(turn: ChatTurn): boolean {
+  if (turn.role !== "assistant" || turn.fromTeam || turn.streaming) return false;
+  if (turn.showNote === true) return true;
+  if (turn.showNote === false) return false;
+  return Boolean(turn.ticketNote);
 }
 
 export function sourceDetail(source: NormalizedSource): string {
@@ -47,14 +50,10 @@ export function businessInitial(name: string): string {
   return letter ? letter.toUpperCase() : "A";
 }
 
-export function handoffSummary(turns: ChatTurn[]): { ticketId: string | null } | null {
-  let found = false;
-  let ticketId: string | null = null;
-  for (const turn of turns) {
-    if (turn.role !== "assistant") continue;
-    if (turn.mode !== "handoff" && !turn.ticketId) continue;
-    found = true;
-    if (turn.ticketId) ticketId = turn.ticketId;
-  }
-  return found ? { ticketId } : null;
+export function waitingOnTeam(turns: ChatTurn[]): boolean {
+  return turns.some(
+    (turn) =>
+      turn.role === "assistant" &&
+      (turn.fromTeam || turn.ticketCreated || Boolean(turn.ticketTopic) || turn.mode === "handoff"),
+  );
 }

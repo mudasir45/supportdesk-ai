@@ -7,41 +7,48 @@ function uiOrigin(): string {
   return (process.env.NEXT_PUBLIC_UI_ORIGIN ?? "http://localhost:3000").replace(/\/$/, "");
 }
 
-function widgetSnippet(origin: string, businessId: string): string {
-  return `<script>
-(function () {
-  var origin = ${JSON.stringify(origin)};
-  var businessId = ${JSON.stringify(businessId)};
-  var button = document.createElement("button");
-  button.type = "button";
-  button.textContent = "Chat";
-  button.setAttribute("aria-label", "Open chat");
-  button.setAttribute("aria-expanded", "false");
-  button.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;border:0;border-radius:999px;background:#1a3f73;color:#fff;padding:12px 16px;font:600 14px/1 Outfit,system-ui,sans-serif;box-shadow:0 12px 28px -14px rgba(18,24,32,.55);cursor:pointer;";
-  var panel = document.createElement("div");
-  panel.style.cssText = "display:none;position:fixed;right:16px;bottom:68px;z-index:2147483000;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 96px));background:#fbfcfe;border:1px solid #d5dee8;border-radius:18px;overflow:hidden;box-shadow:0 22px 48px -28px rgba(18,24,32,.55);";
-  var frame = document.createElement("iframe");
-  frame.src = origin + "/embed/" + businessId;
-  frame.title = "Support chat";
-  frame.style.cssText = "width:100%;height:100%;border:0;";
-  panel.appendChild(frame);
-  button.addEventListener("click", function () {
-    var open = panel.style.display === "none";
-    panel.style.display = open ? "block" : "none";
-    button.setAttribute("aria-expanded", open ? "true" : "false");
+function widgetSrc(origin: string, businessId: string): string {
+  const params = new URLSearchParams({
+    businessId,
+    origin,
   });
-  document.body.appendChild(panel);
-  document.body.appendChild(button);
-})();
-</script>`;
+  return `${origin}/embed-widget.js?${params.toString()}`;
+}
+
+function htmlSnippet(origin: string, businessId: string): string {
+  return `<script src="${widgetSrc(origin, businessId)}" defer></script>`;
+}
+
+function nextSnippet(origin: string, businessId: string): string {
+  return `"use client";
+
+import Script from "next/script";
+
+export function SupportDeskChat() {
+  return (
+    <Script
+      src="${widgetSrc(origin, businessId)}"
+      strategy="afterInteractive"
+    />
+  );
+}
+
+// app/layout.tsx (or any client page/layout):
+// import { SupportDeskChat } from "@/components/SupportDeskChat";
+// ...
+// <SupportDeskChat />`;
 }
 
 function iframeSnippet(origin: string, businessId: string): string {
   const src = `${origin}/embed/${businessId}`;
-  return `<iframe src="${src}" title="Support chat" style="width:100%;max-width:380px;height:560px;border:1px solid #d5dee8;border-radius:18px;"></iframe>`;
+  return `<iframe
+  src="${src}"
+  title="Support chat"
+  style="width:100%;max-width:380px;height:560px;border:1px solid #d5dee8;border-radius:18px;"
+></iframe>`;
 }
 
-function CopyBlock({ label, code }: { label: string; code: string }) {
+function CopyBlock({ label, code, hint }: { label: string; code: string; hint?: string }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -71,11 +78,14 @@ function CopyBlock({ label, code }: { label: string; code: string }) {
   return (
     <section className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold">{label}</h2>
+        <div>
+          <h2 className="text-sm font-semibold">{label}</h2>
+          {hint ? <p className="mt-0.5 text-xs text-muted">{hint}</p> : null}
+        </div>
         <button
           type="button"
           onClick={() => void copy()}
-          className="h-9 rounded-full border border-line bg-surface px-3 text-xs"
+          className="h-9 shrink-0 rounded-full border border-line bg-surface px-3 text-xs"
         >
           {copied ? "Copied" : "Copy"}
         </button>
@@ -113,7 +123,7 @@ function EmbedGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
               Add chat to another site
             </p>
             <p className="mt-1 text-sm leading-6 text-muted">
-              The floating button opens this business chat on your public website.
+              Use the HTML snippet on any site, or the Next.js snippet with next/script.
             </p>
           </div>
           <button
@@ -130,20 +140,23 @@ function EmbedGuide({ open, onClose }: { open: boolean; onClose: () => void }) {
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper text-xs font-semibold">
               1
             </span>
-            <span>Copy the floating button snippet from this page.</span>
+            <span>Copy the HTML or Next.js snippet for this business.</span>
           </li>
           <li className="flex gap-3">
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper text-xs font-semibold">
               2
             </span>
-            <span>Paste it before the closing body tag on the business website.</span>
+            <span>
+              For Next.js, put the client component in your root layout and keep
+              `strategy=&quot;afterInteractive&quot;`.
+            </span>
           </li>
           <li className="flex gap-3">
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper text-xs font-semibold">
               3
             </span>
             <span>
-              Customers see a Chat button in the corner. Answers still come from this business’s
+              Customers get a floating Chat button. Answers still come from this business’s
               documents.
             </span>
           </li>
@@ -177,10 +190,24 @@ export function EmbedPanel({ businessId }: { businessId: string }) {
   return (
     <div className="relative max-w-3xl space-y-6">
       <p className="text-sm leading-6 text-muted">
-        Paste the script on the business site. It adds a floating Chat button that opens this desk.
+        Add the floating Chat button to another website. Use the Next.js snippet for App Router
+        apps.
       </p>
-      <CopyBlock label="Floating button" code={widgetSnippet(origin, businessId)} />
-      <CopyBlock label="Plain iframe" code={iframeSnippet(origin, businessId)} />
+      <CopyBlock
+        label="HTML / any website"
+        hint="Paste before </body>. Works on WordPress, Shopify, and plain HTML."
+        code={htmlSnippet(origin, businessId)}
+      />
+      <CopyBlock
+        label="Next.js App Router"
+        hint="Create a client component and render it once in app/layout.tsx."
+        code={nextSnippet(origin, businessId)}
+      />
+      <CopyBlock
+        label="Plain iframe"
+        hint="Use this when you want chat embedded in a page, not a floating button."
+        code={iframeSnippet(origin, businessId)}
+      />
       <button
         type="button"
         onClick={() => setGuideOpen(true)}

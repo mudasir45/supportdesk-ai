@@ -2,6 +2,7 @@ from app.services.ingestion import (
     chunk_pages,
     document_title,
     embedding_input,
+    merge_short_chunks,
     prepare_chunks,
 )
 
@@ -56,6 +57,18 @@ def test_pdf_pages_keep_their_page_number() -> None:
         (1, "Handbook > Setup"),
         (2, "Handbook > Setup"),
     ]
+
+
+def test_short_header_is_kept_with_the_following_chunk() -> None:
+    header = "LinkedIn: linkedin.com/in/example"
+    body = "\n\n".join("Backend work " * 40 for _ in range(6))
+    drafts = prepare_chunks(f"{header}\n\n{body}".encode(), "resume.txt")
+    assert drafts
+    assert "linkedin.com/in/example" in drafts[0].text
+    assert len(drafts[0].text) > len(header)
+    assert merge_short_chunks([header, "A full paragraph about projects and tools."])[0].startswith(
+        "LinkedIn:"
+    )
 
 
 def test_prepare_chunks_reads_markdown_bytes() -> None:

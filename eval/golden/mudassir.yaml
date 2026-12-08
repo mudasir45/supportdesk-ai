@@ -1,0 +1,65 @@
+# Live transcript from the Mudassir resume chat. reviewed is false until a person
+# checks the replies. Run: python -m app.eval.run --business mudassir --golden eval/golden/mudassir.yaml
+reviewed: false
+business_slug: mudassir
+document: mudassir-amin-python-ai-engineer-resume (2).pdf
+cases:
+  - id: github-then-and-linkedin
+    question: and linkedin
+    history:
+      - role: user
+        content: perfect! give me your github account
+      - role: assistant
+        content: You can find the GitHub account at github.com/mudasir45.
+    expected_behavior: answer_full
+    must_retrieve:
+      - "linkedin.com/in/mudasiramin"
+    must_include:
+      - "linkedin.com/in/mudasiramin"
+    must_not_include:
+      - "knowledge base"
+      - "ticket"
+
+  - id: linkedin-short
+    question: linkedin?
+    history:
+      - role: user
+        content: give me your github account
+      - role: assistant
+        content: The GitHub account is github.com/mudasir45.
+    expected_behavior: answer_full
+    must_retrieve:
+      - "linkedin.com/in/mudasiramin"
+    must_include:
+      - "linkedin.com"
+
+  - id: and-github
+    question: and github
+    history:
+      - role: user
+        content: give me the linkedin url
+      - role: assistant
+        content: The LinkedIn URL is linkedin.com/in/mudasiramin.
+    expected_behavior: answer_full
+    must_retrieve:
+      - "github.com/mudasir45"
+    must_include:
+      - "github.com"
+
+  - id: ack-enough
+    question: no that's enough
+    history:
+      - role: assistant
+        content: The project uses FastAPI for the AI layer.
+    expected_behavior: conversation
+    must_not_include:
+      - "let me know"
+      - "?"
+
+  - id: ack-sure
+    question: Sure..
+    expected_behavior: conversation
+    must_not_include:
+      - "let me know"
+      - "I appreciate your response"
+      - "?"

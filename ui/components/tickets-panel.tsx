@@ -10,13 +10,88 @@ import {
   type HandoffStatus,
   type HandoffTicket,
   type HandoffTicketDetail,
+  type TicketMessage,
 } from "@/lib/api";
 import { formatTimestamp, handoffReasonLabel } from "@/lib/format";
 
 function ticketTitle(ticket: HandoffTicket): string {
+  const topic = ticket.topic?.trim();
+  if (topic) return topic;
   const question = ticket.question?.trim();
   if (question) return question;
   return handoffReasonLabel(ticket.reason);
+}
+
+function ticketMeta(ticket: HandoffTicket): string {
+  const count = ticket.count ?? 1;
+  const people = count === 1 ? "Asked once" : `Asked ${count} times`;
+  const when = formatTimestamp(ticket.last_seen ?? ticket.created_at);
+  const parts = [people, when, handoffReasonLabel(ticket.trigger || ticket.reason)];
+  if (ticket.contact_email) parts.push(ticket.contact_email);
+  return parts.join(" · ");
+}
+
+function messageKind(
+  message: TicketMessage,
+  ownerReply: string | null,
+): "customer" | "team" | "assistant" {
+  if (message.role === "user") return "customer";
+  if (message.role === "owner") return "team";
+  const saved = ownerReply?.trim();
+  if (saved && message.content.trim() === saved) return "team";
+  return "assistant";
+}
+
+function TicketMessageBubble({
+  message,
+  ownerReply,
+}: {
+  message: TicketMessage;
+  ownerReply: string | null;
+}) {
+  const kind = messageKind(message, ownerReply);
+  const label = kind === "customer" ? "Customer" : kind === "team" ? "Team" : "Assistant";
+  const time = message.created_at ? formatTimestamp(message.created_at) : "";
+
+  if (kind === "customer") {
+    return (
+      <li className="flex w-full justify-end">
+        <div className="max-w-[min(100%,22rem)] rounded-2xl rounded-br-md bg-[#dfe6ef] px-3.5 py-2.5 text-ink">
+          <p className="text-[11px] text-muted">
+            {label}
+            {time ? ` · ${time}` : ""}
+          </p>
+          <p className="mt-1 whitespace-pre-wrap text-[15px] leading-6">{message.content}</p>
+        </div>
+      </li>
+    );
+  }
+
+  if (kind === "team") {
+    return (
+      <li className="flex w-full justify-start">
+        <div className="max-w-[min(100%,22rem)] rounded-2xl rounded-bl-md bg-accent px-3.5 py-2.5 text-white">
+          <p className="text-[11px] text-white/80">
+            {label}
+            {time ? ` · ${time}` : ""}
+          </p>
+          <p className="mt-1 whitespace-pre-wrap text-[15px] leading-6">{message.content}</p>
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <li className="flex w-full justify-start">
+      <div className="max-w-[min(100%,22rem)] rounded-2xl rounded-bl-md border border-line bg-surface px-3.5 py-2.5 text-ink">
+        <p className="text-[11px] text-muted">
+          {label}
+          {time ? ` · ${time}` : ""}
+        </p>
+        <p className="mt-1 whitespace-pre-wrap text-[15px] leading-6">{message.content}</p>
+      </div>
+    </li>
+  );
 }
 
 export function TicketsPanel({ businessId }: { businessId: string }) {
@@ -31,6 +106,7 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
   const [detailLoading, setDetailLoading] = useState(false);
   const [draft, setDraft] = useState("");
   const [saving, setSaving] = useState<"reply" | "resolve" | null>(null);
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -54,6 +130,7 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
     setSelectedId(null);
     setDetail(null);
     setDraft("");
+    setSavedNotice(null);
     listHandoffTickets(businessId, status)
       .then((rows) => {
         if (cancelled) return;
@@ -79,15 +156,20 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
       setSelectedId(null);
       setDetail(null);
       setDraft("");
+      setSavedNotice(null);
       return;
     }
     setSelectedId(ticketId);
     setDetailLoading(true);
     setError(null);
+    setSavedNotice(null);
     try {
       const row = await getHandoffTicket(businessId, ticketId);
       setDetail(row);
       setDraft(row.owner_reply ?? "");
+      if (row.owner_reply?.trim()) {
+        setSavedNotice("Reply already sent to the customer.");
+      }
     } catch (err) {
       setSelectedId(null);
       setDetail(null);
@@ -102,14 +184,15 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
     if (!selectedId || !draft.trim()) return;
     setSaving("reply");
     setError(null);
+    setSavedNotice(null);
     try {
-      const updated = await replyHandoffTicket(businessId, selectedId, draft);
-      const refreshed = await getHandoffTicket(businessId, selectedId);
-      setDetail(refreshed);
-      setDraft(refreshed.owner_reply ?? draft);
-      setTickets((rows) =>
-        rows.map((ticket) => (ticket.ticket_id === updated.ticket_id ? { ...ticket, ...updated } : ticket)),
-      );
+      await replyHandoffTicket(businessId, selectedId, draft);
+      setSavedNotice("Reply sent. The customer can see it in chat.");
+      setSelectedId(null);
+      setDetail(null);
+      setDraft("");
+      setLoading(true);
+      await load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not send the reply");
     } finally {
@@ -126,6 +209,7 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
       setSelectedId(null);
       setDetail(null);
       setDraft("");
+      setSavedNotice(null);
       setLoading(true);
       await load();
     } catch (err) {
@@ -134,6 +218,11 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
       setSaving(null);
     }
   }
+
+  const savedReply = detail?.owner_reply?.trim() ?? "";
+  const draftMatchesSaved = Boolean(savedReply) && draft.trim() === savedReply;
+  const canSend =
+    saving === null && draft.trim().length > 0 && !draftMatchesSaved;
 
   return (
     <div className="space-y-4">
@@ -160,7 +249,7 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
         ))}
       </div>
       <p className="text-sm text-muted">
-        Open a ticket to read the chat, leave a reply note, and mark it resolved.
+        Sorted by how often the same question comes up, then by the last time it was asked.
       </p>
       {error ? (
         <p role="alert" className="text-sm text-danger">
@@ -187,13 +276,13 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
                 >
                   <span className="min-w-0">
                     <span className="block font-medium text-ink">{ticketTitle(ticket)}</span>
-                    <span className="mt-1 block text-muted">
-                      {handoffReasonLabel(ticket.reason)}
-                      {ticket.summary ? ` · ${ticket.summary}` : ""}
-                    </span>
+                    <span className="mt-1 block text-muted">{ticketMeta(ticket)}</span>
+                    {ticket.question && ticket.topic ? (
+                      <span className="mt-1 block text-muted">{ticket.question}</span>
+                    ) : null}
                   </span>
-                  <span className="shrink-0 text-xs text-muted">
-                    {formatTimestamp(ticket.created_at)}
+                  <span className="shrink-0 tabular-nums text-xs text-muted">
+                    {ticket.count ?? 1}
                   </span>
                 </button>
                 {open ? (
@@ -202,49 +291,25 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
                       <p className="text-muted">Loading conversation…</p>
                     ) : (
                       <>
-                        <div className="space-y-3">
-                          <p className="text-xs font-medium text-muted">Conversation</p>
-                          {detail.messages.length === 0 ? (
-                            <p className="text-muted">No messages were saved for this chat.</p>
-                          ) : (
-                            <ol className="space-y-3">
-                              {detail.messages.map((message) => {
-                                const customer = message.role === "user";
-                                const team = message.role === "owner";
-                                const label = customer ? "Customer" : team ? "Team" : "Assistant";
-                                return (
-                                  <li
+                        <div className="overflow-hidden rounded-2xl border border-line bg-[#eef2f6]">
+                          <div className="border-b border-line bg-surface px-3 py-2 text-xs font-medium text-muted">
+                            Conversation
+                          </div>
+                          <div className="max-h-[28rem] space-y-3 overflow-y-auto px-3 py-4">
+                            {detail.messages.length === 0 ? (
+                              <p className="text-muted">No messages were saved for this chat.</p>
+                            ) : (
+                              <ol className="flex flex-col gap-3">
+                                {detail.messages.map((message) => (
+                                  <TicketMessageBubble
                                     key={message.message_id}
-                                    className={`flex ${customer ? "justify-end" : "justify-start"}`}
-                                  >
-                                    <div
-                                      className={`max-w-[min(100%,28rem)] rounded-2xl px-3.5 py-2.5 ${
-                                        customer
-                                          ? "user-bubble rounded-br-md"
-                                          : team
-                                            ? "rounded-bl-md bg-accent text-white"
-                                            : "rounded-bl-md border border-line bg-surface"
-                                      }`}
-                                    >
-                                      <p
-                                        className={`text-xs ${
-                                          team ? "text-white/80" : "text-muted"
-                                        }`}
-                                      >
-                                        {label}
-                                        {message.created_at
-                                          ? ` · ${formatTimestamp(message.created_at)}`
-                                          : ""}
-                                      </p>
-                                      <p className="mt-1 whitespace-pre-wrap leading-6">
-                                        {message.content}
-                                      </p>
-                                    </div>
-                                  </li>
-                                );
-                              })}
-                            </ol>
-                          )}
+                                    message={message}
+                                    ownerReply={detail.owner_reply}
+                                  />
+                                ))}
+                              </ol>
+                            )}
+                          </div>
                         </div>
                         {status === "open" ? (
                           <form onSubmit={saveReply} className="space-y-3">
@@ -252,19 +317,31 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
                               Reply to customer
                               <textarea
                                 value={draft}
-                                onChange={(event) => setDraft(event.target.value)}
+                                onChange={(event) => {
+                                  setDraft(event.target.value);
+                                  setSavedNotice(null);
+                                }}
                                 rows={4}
                                 placeholder="Write the reply the customer should see in chat."
                                 className="mt-1 block w-full resize-y rounded-xl border border-line bg-surface px-3 py-2 text-sm leading-6"
                               />
                             </label>
+                            {savedNotice ? (
+                              <p role="status" className="text-sm text-ok">
+                                {savedNotice}
+                              </p>
+                            ) : null}
                             <div className="flex flex-wrap gap-2">
                               <button
                                 type="submit"
-                                disabled={saving !== null || draft.trim().length === 0}
+                                disabled={!canSend}
                                 className="h-10 rounded-full bg-accent px-3.5 text-sm font-medium text-white disabled:opacity-40"
                               >
-                                {saving === "reply" ? "Sending…" : "Send reply"}
+                                {saving === "reply"
+                                  ? "Sending…"
+                                  : draftMatchesSaved
+                                    ? "Reply saved"
+                                    : "Send reply"}
                               </button>
                               <button
                                 type="button"

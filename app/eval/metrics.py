@@ -9,6 +9,7 @@ BEHAVIORS: tuple[Behavior, ...] = (
     "conversation",
     "out_of_scope",
     "human_request",
+    "clarify",
 )
 
 # "general" is no longer produced. It stays so older result files still map.
@@ -18,6 +19,7 @@ _MODE_TO_BEHAVIOR: dict[str, str] = {
     "handoff": "handoff",
     "grounded": "answer_full",
     "partial": "answer_partial",
+    "clarify": "clarify",
     "general": "general",
 }
 

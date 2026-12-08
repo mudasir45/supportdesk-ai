@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from uuid import UUID
 
@@ -113,6 +114,51 @@ def _from_embedding(chunk: DocumentChunk, question_vector: list[float]) -> Retri
     return RetrievedChunk(chunk=chunk, distance=1 - similarity, similarity=similarity)
 
 
+_KEYWORD_STOP = frozenset(
+    {
+        "and",
+        "or",
+        "the",
+        "a",
+        "an",
+        "to",
+        "of",
+        "for",
+        "me",
+        "my",
+        "your",
+        "you",
+        "give",
+        "what",
+        "about",
+        "how",
+        "is",
+        "are",
+        "do",
+        "does",
+        "can",
+        "please",
+        "with",
+        "that",
+        "this",
+        "from",
+    }
+)
+
+
+def keyword_terms(question: str) -> list[str]:
+    """Content words for lexical search. Short filler like 'and' is dropped."""
+    tokens = re.findall(r"[0-9A-Za-z]+", question.lower())
+    kept = [token for token in tokens if len(token) >= 3 and token not in _KEYWORD_STOP]
+    if not kept:
+        kept = [token for token in tokens if len(token) >= 3]
+    chosen: list[str] = []
+    for token in kept:
+        if token not in chosen:
+            chosen.append(token)
+    return chosen[:8]
+
+
 def _keyword_search(
     db: Session,
     business_id: UUID,
@@ -120,9 +166,16 @@ def _keyword_search(
     limit: int,
     question_vector: list[float],
 ) -> list[RetrievedChunk]:
-    """Lexical search with the simple text config so Roman Urdu is not stemmed away."""
+    """Lexical search with the simple text config so Roman Urdu is not stemmed away.
+
+    Terms are OR-ed. plainto_tsquery AND-ed every token, so 'and linkedin' missed
+    a line that contains linkedin but not the word and.
+    """
+    terms = keyword_terms(question)
+    if not terms:
+        return []
     search_vector = literal_column("documentchunk.search_vector")
-    tsquery = func.plainto_tsquery("simple", question)
+    tsquery = func.to_tsquery("simple", " | ".join(terms))
     rank = func.ts_rank(search_vector, tsquery)
     statement = (
         select(DocumentChunk)
@@ -156,6 +209,34 @@ def _with_neighbors(
             seen.add(neighbor.id)
             expanded.append(_from_embedding(neighbor, question_vector))
     return expanded
+
+
+def overview_chunks(
+    db: Session,
+    business_id: UUID,
+    per_document: int | None = None,
+) -> list[RetrievedChunk]:
+    """First N chunks of each PROCESSED document. No vector search."""
+    limit = per_document if per_document is not None else settings.overview_chunks_per_document
+    documents = db.exec(
+        select(Document)
+        .where(
+            Document.business_id == business_id,
+            Document.status == DocumentStatus.PROCESSED,
+        )
+        .order_by(col(Document.created_at), col(Document.id))
+    ).all()
+    rows: list[RetrievedChunk] = []
+    for document in documents:
+        chunks = db.exec(
+            select(DocumentChunk)
+            .where(DocumentChunk.document_id == document.id)
+            .order_by(col(DocumentChunk.chunk_index), col(DocumentChunk.id))
+            .limit(max(limit, 0))
+        ).all()
+        for chunk in chunks:
+            rows.append(RetrievedChunk(chunk=chunk, distance=0.0, similarity=1.0))
+    return rows
 
 
 def retrieve_chunks(

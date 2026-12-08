@@ -14,6 +14,7 @@ def test_mode_maps_onto_eval_behavior() -> None:
     assert observed_behavior("partial") == "answer_partial"
     assert observed_behavior("handoff") == "handoff"
     assert observed_behavior("handoff", "user_requested") == "human_request"
+    assert observed_behavior("clarify") == "clarify"
     assert observed_behavior("general") == "general"
 
 

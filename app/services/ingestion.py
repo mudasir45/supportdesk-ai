@@ -1,5 +1,6 @@
 import io
 import re
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -7,9 +8,12 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 from sqlmodel import Session, col, select
 
+from pydantic import BaseModel, Field as PydanticField
+
 from app.core.config import settings
-from app.db.models import Document, DocumentChunk
-from app.services.embeddings import embed_texts
+from app.db.models import Document, DocumentChunk, DocumentStatus
+from app.services.embeddings import embed_texts, get_client
+from app.services.starters import generate_example_questions, sanitize_suggestions
 
 BATCH_SIZE = 100
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
@@ -121,6 +125,29 @@ def chunk_pages(
     return drafts
 
 
+def merge_short_chunks(pieces: list[str], minimum: int = 160) -> list[str]:
+    """Prefix a tiny fragment onto the next real chunk so a header line is not stranded."""
+    merged: list[str] = []
+    pending = ""
+    for piece in pieces:
+        text = piece.strip()
+        if not text:
+            continue
+        if len(text) < minimum:
+            pending = f"{pending}\n{text}".strip()
+            continue
+        if pending:
+            text = f"{pending}\n{text}"
+            pending = ""
+        merged.append(text)
+    if pending:
+        if merged:
+            merged[-1] = f"{merged[-1].rstrip()}\n{pending}"
+        else:
+            merged.append(pending)
+    return merged
+
+
 def prepare_chunks(file_bytes: bytes, filename: str) -> list[ChunkDraft]:
     """Chunk an uploaded file for indexing.
 
@@ -137,7 +164,7 @@ def prepare_chunks(file_bytes: bytes, filename: str) -> list[ChunkDraft]:
     )
     return [
         ChunkDraft(text=piece, section_path=None, page_number=None)
-        for piece in splitter.split_text(text)
+        for piece in merge_short_chunks(splitter.split_text(text))
         if piece.strip()
     ]
 
@@ -148,12 +175,8 @@ def chunk_text(text: str) -> list[str]:
     return [draft.text for draft in drafts]
 
 
-def embed_document_chunks(db: Session, document: Document) -> int:
-    """Fill embeddings for chunks that do not have one yet.
-
-    The vector is built from the heading path plus the raw chunk. The stored
-    chunk text is left unchanged for display and answering.
-    """
+def iter_embed_document_chunks(db: Session, document: Document) -> Iterator[tuple[int, int]]:
+    """Embed missing chunks. Yields (done, total) after each batch, including (0, total)."""
     chunks = db.exec(
         select(DocumentChunk)
         .where(
@@ -162,16 +185,156 @@ def embed_document_chunks(db: Session, document: Document) -> int:
         )
         .order_by(DocumentChunk.chunk_index)
     ).all()
+    total = len(chunks)
+    yield 0, total
     if not chunks:
-        return 0
+        return
 
     embedded_count = 0
-    for start in range(0, len(chunks), BATCH_SIZE):
+    for start in range(0, total, BATCH_SIZE):
         batch = chunks[start : start + BATCH_SIZE]
         vectors = embed_texts([chunk.chunk_text for chunk in batch])
         for chunk, vector in zip(batch, vectors, strict=True):
             chunk.chunk_embedding = vector
         db.commit()
         embedded_count += len(batch)
+        yield embedded_count, total
 
+
+def embed_document_chunks(
+    db: Session,
+    document: Document,
+    on_progress: Callable[[int, int], None] | None = None,
+) -> int:
+    """Fill embeddings for chunks that do not have one yet.
+
+    The vector is built from the heading path plus the raw chunk. The stored
+    chunk text is left unchanged for display and answering.
+    """
+    embedded_count = 0
+    for done, total in iter_embed_document_chunks(db, document):
+        embedded_count = done
+        if on_progress is not None:
+            on_progress(done, total)
     return embedded_count
+
+
+class DocumentProfile(BaseModel):
+    summary: str = PydanticField(min_length=1)
+    topics: list[str]
+    example_questions: list[str] = PydanticField(default_factory=list)
+
+
+_PROFILE_INSTRUCTIONS = """Read the document excerpt. Return structured fields only.
+
+summary: 2-3 plain-language sentences a support agent could say out loud.
+topics: 3-5 short topic phrases (2-5 words each). Everyday words, not heading dumps,
+not version numbers, not architecture jargon unless a customer would ask it that way.
+example_questions: 3-5 questions a customer might actually ask about this content.
+Each question 8 words or fewer. Never mention the upload name, files, PDFs,
+extensions, or copy numbers like (2).
+
+Use only the excerpt. Keep names, numbers, and prices exact. Do not invent offerings.
+Write in the language of the document. The filename is metadata, not content."""
+
+
+def generate_document_profile(text: str, filename: str) -> DocumentProfile | None:
+    excerpt = text.strip()[:8000]
+    if not excerpt:
+        return None
+    prompt = (
+        f"Internal upload name (metadata only, never quote): {filename}\n\n"
+        f"Excerpt:\n<<<\n{excerpt}\n>>>"
+    )
+    try:
+        response = get_client().responses.parse(
+            model=settings.talk_model,
+            instructions=_PROFILE_INSTRUCTIONS,
+            input=prompt,
+            text_format=DocumentProfile,
+            max_output_tokens=400,
+            store=False,
+        )
+        parsed = response.output_parsed
+    except Exception:
+        parsed = None
+    if parsed is None or not parsed.summary.strip():
+        return None
+    topics = [item.strip() for item in parsed.topics if item and item.strip()][:5]
+    questions = sanitize_suggestions(
+        [item.strip() for item in parsed.example_questions if item and item.strip()],
+        [filename],
+    )
+    if len(questions) < 2:
+        questions = generate_example_questions(excerpt, filename)
+    return DocumentProfile(
+        summary=parsed.summary.strip(),
+        topics=topics,
+        example_questions=questions,
+    )
+
+
+def save_document_profile(document: Document, profile: DocumentProfile | None) -> None:
+    if profile is None:
+        return
+    document.summary = profile.summary
+    document.topics = profile.topics
+    document.example_questions = profile.example_questions
+
+
+def chunk_bodies(db: Session, document_id) -> str:
+    rows = db.exec(
+        select(DocumentChunk)
+        .where(DocumentChunk.document_id == document_id)
+        .order_by(DocumentChunk.chunk_index)
+    ).all()
+    return "\n\n".join(row.chunk_text for row in rows)
+
+
+def fill_document_profile(db: Session, document: Document) -> bool:
+    """Generate summary, topics, and example questions when any are missing."""
+    cleaned = sanitize_suggestions(document.example_questions or [], [document.filename])
+    if cleaned != list(document.example_questions or []):
+        document.example_questions = cleaned
+        db.add(document)
+        db.commit()
+    has_summary = bool((document.summary or "").strip())
+    has_topics = document.topics is not None
+    has_examples = len(cleaned) >= 2
+    if has_summary and has_topics and has_examples:
+        return False
+    text = chunk_bodies(db, document.id)
+    profile = generate_document_profile(text, document.filename)
+    if profile is None:
+        return False
+    save_document_profile(document, profile)
+    db.add(document)
+    db.commit()
+    return True
+
+
+def heal_document_status(db: Session, document: Document) -> Document:
+    """Leave every document PROCESSED or FAILED. Retry embeddings when chunks exist."""
+    chunks = db.exec(
+        select(DocumentChunk).where(DocumentChunk.document_id == document.id)
+    ).all()
+    if not chunks:
+        document.status = DocumentStatus.FAILED
+        db.add(document)
+        db.commit()
+        db.refresh(document)
+        return document
+    try:
+        embed_document_chunks(db, document)
+    except Exception:
+        document.status = DocumentStatus.FAILED
+        db.add(document)
+        db.commit()
+        db.refresh(document)
+        return document
+    document.status = DocumentStatus.PROCESSED
+    db.add(document)
+    db.commit()
+    fill_document_profile(db, document)
+    db.refresh(document)
+    return document

@@ -1,111 +1,185 @@
 # SupportDesk AI
 
-SupportDesk AI is a multi-tenant customer-support assistant. Each business uploads its own documents. Customers ask questions in a chat page or an embeddable widget, and answers are grounded in those documents.
+**A multi-tenant RAG customer-support assistant. Each business uploads its own documents, and customers get grounded, cited answers through a chat page or an embeddable widget.**
 
-When a question is not covered, the assistant can hand it to a person as a ticket. Greetings and unrelated questions stay out of the document search.
+![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+![Python](https://img.shields.io/badge/python-3.13-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688.svg)
+![Next.js](https://img.shields.io/badge/Next.js-black.svg)
+![Postgres](https://img.shields.io/badge/Postgres-pgvector-336791.svg)
 
-## Stack
+## Screenshots
 
-- API: FastAPI, SQLModel, Python 3.13
-- Database: Postgres 17 with pgvector
-- Models: OpenAI for chat, routing, and embeddings (`text-embedding-3-small`, 1536 dimensions)
-- UI: Next.js
+The owner desk is at http://localhost:3000. The widget is the same chat, dropped onto another site.
 
-The API, database, Adminer, and UI run together with Docker Compose. Application commands (migrations, tests, the eval) run inside the `app` container.
+![Chat widget embedded on a website](docs/screenshots/widget.png)
 
-## Requirements
+![Business list](docs/screenshots/businesses.png)
 
-- Docker with Compose
-- An OpenAI API key
+Create a business, then open it.
 
-## Setup
+![Documents tab with an embedded file](docs/screenshots/documents.png)
 
-Copy the example env file and set your OpenAI key. `.env` is gitignored.
+Upload a PDF, TXT, or Markdown file. Chat uses it once the row says **Embedded**.
 
-```bash
-cp .env.example .env
+![Embed snippets](docs/screenshots/embed.png)
+
+Copy an HTML or Next.js snippet from the **Embed** tab.
+
+![Business settings](docs/screenshots/settings.png)
+
+Rename the business, choose how the assistant speaks, or delete the business and everything that belongs to it.
+
+## Features
+
+- **Grounded answers with citations.** Replies come from the business's own documents, and cited sources show the document name.
+- **Multi-tenant by design.** Every business has its own documents, knowledge profile, conversations and tickets, and retrieval never crosses businesses.
+- **Intent routing.** A single router call separates small talk, capability questions, off-topic requests, ambiguous asks and real business questions, so only the ones that need a document search get one.
+- **Honest about gaps.** Answers are marked full, partial or not covered. A question the documents can't answer creates a quiet handoff ticket for the business owner, and customers never see ticket IDs.
+- **Stays on topic.** Off-topic requests get a short, friendly redirect that gets shorter if the customer keeps pushing.
+- **Multilingual.** The assistant replies in the language of the customer's latest message, including Roman Urdu, regardless of the document's language.
+- **Embeddable.** Add the chat to any website with a one-line snippet.
+- **Measurable.** A golden-set evaluation harness scores routing, retrieval and answer behavior, so every change can be checked against numbers.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Customer message] --> B{Router}
+    B -->|conversation| C[Friendly reply]
+    B -->|out of scope| D[Polite redirect]
+    B -->|clarify| E[Ask: info or a person?]
+    B -->|human request| F[Open handoff ticket]
+    B -->|overview| G[Document summaries]
+    B -->|business| H[Vector search over chunks]
+    G --> I[Grounded answer]
+    H --> I
+    I --> J{Covered by documents?}
+    J -->|yes or partly| K[Answer with sources]
+    J -->|no| L[Honest reply + quiet ticket]
 ```
 
-`DB_LOCAL=db` is the database hostname on the Compose network. From the host machine the same database is `localhost:5433`.
+| Intent | What happens |
+| --- | --- |
+| `conversation` | A short, natural reply. No document search and no ticket. |
+| `overview` | "What can you do?" questions, answered from document summaries and example questions. |
+| `out_of_scope` | A polite redirect. Repeated off-topic messages get shorter replies. No ticket. |
+| `clarify` | The customer might want facts or a person, so the assistant asks which. No ticket until they choose. |
+| `human_request` | An explicit request for a person opens one ticket for the conversation. |
+| `business` | The question is embedded and matched against that business's chunks, then answered from them. |
 
-Start the stack and apply migrations:
+Retrieved text is treated as untrusted data in every prompt.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| API | FastAPI, SQLModel, Python 3.13 |
+| Database | Postgres 17 with pgvector |
+| Models | OpenAI for routing, chat and embeddings (`text-embedding-3-small`, 1536 dimensions) |
+| Frontend | Next.js (owner dashboard, customer chat, embeddable widget) |
+| Infrastructure | Docker Compose, Alembic migrations |
+
+## Quick start
+
+**Requirements:** Docker with Compose, and an OpenAI API key.
 
 ```bash
+cp .env.example .env        # then add your OpenAI API key to .env
 docker compose up --build -d
 docker compose exec app alembic upgrade head
 ```
 
 | Service | URL |
 | --- | --- |
-| Owner UI and customer chat | http://localhost:3000 |
+| Owner dashboard and customer chat | http://localhost:3000 |
 | API | http://localhost:8080 |
 | API health | http://localhost:8080/health |
-| Adminer | http://localhost:8091 |
+| Adminer (database UI) | http://localhost:8091 |
 
-In Adminer, use the PostgreSQL server `db`, the user and database from `.env`, and leave the port empty.
+In Adminer, choose the PostgreSQL server `db` and use the user and database from `.env`.
 
-The UI image bakes in `NEXT_PUBLIC_API_URL` (default `http://localhost:8080`) and `NEXT_PUBLIC_UI_ORIGIN` (default `http://localhost:3000`). Change either one in `.env` and rebuild the UI:
-
-```bash
-docker compose up --build -d ui
-```
-
-## Using it
+## Usage
 
 1. Open http://localhost:3000/businesses and create a business.
-2. Upload a PDF, TXT, or Markdown file on that business's Documents tab. The file is split, embedded, and marked ready for search.
-3. Open **Chat** and select the business, or use the Embed tab to copy a snippet onto another site.
+2. On the **Documents** tab, drop or choose a PDF, TXT or Markdown file to preview it, then click **Upload**. The page shows reading, chunking, embedding and summarising as they happen. Wait until the row shows **Embedded**.
+3. Open **Chat**, select the business, and start asking questions.
+4. Use the **Embed** tab to copy a snippet that adds a chat button to any website. `test.html` in the repository root is a small page for trying it.
+5. The **Tickets** tab lists conversations that need a person. After a handoff, customers can optionally leave an email, and the UI only mentions email if one was saved.
 
-The embed snippet adds a button that opens `{NEXT_PUBLIC_UI_ORIGIN}/embed/{businessId}`. `test.html` in the repository root is a small page for trying that snippet.
+Customers can rate each answer as helpful or not helpful, and that feedback can be exported as candidate test cases for the evaluation set.
 
-Customer chat keeps the conversation in the browser session. Each assistant reply can be marked helpful or not helpful. Cited sources show the document name.
+If you have documents that were uploaded before knowledge profiles existed, fill them in with:
 
-## How a message is answered
-
-One router call labels the message and rewrites follow-ups into a standalone question, using the business name and the last few turns:
-
-| Intent | What happens |
-| --- | --- |
-| `conversation` | A short greeting for that business. No document search and no ticket. |
-| `out_of_scope` | A polite refusal. No document search and no ticket. |
-| `human_request` | The customer asked for a person. One open ticket is created for the conversation. |
-| `business` | The question is embedded and matched to that business's processed chunks. |
-
-A business question with matching chunks gets one grounded answer: full, partial, or not in the documents. Partial answers include the covered part and say what is missing. A question the documents do not answer creates a handoff ticket, unless that conversation already has an open one. Retrieved text is treated as untrusted data in the prompt.
-
-The chat response always includes `answer`, `mode`, `conversation_id`, `message_id`, `sources`, `handoff_created`, and `ticket_id`. `mode` is `conversation`, `out_of_scope`, `grounded`, `partial`, or `handoff`.
+```bash
+docker compose exec app python -m app.scripts.backfill_document_profiles
+```
 
 ## Configuration
 
-Optional settings live in `app/core/config.py` and can be overridden from the environment. Defaults:
+Settings live in `app/core/config.py` and can be overridden with environment variables. The most useful ones:
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `CHAT_MODEL` | `gpt-4o-mini` | Grounded answers and refusals |
-| `ROUTER_MODEL` | `gpt-4o-mini` | Intent and query rewrite |
+| `CHAT_MODEL` | `gpt-4o-mini` | Grounded answers |
+| `ROUTER_MODEL` | `gpt-4o-mini` | Intent routing and query rewriting |
+| `TALK_MODEL` | `gpt-4o-mini` | Greetings, redirects, clarifying questions, ticket notes |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `500` / `100` | Document chunking (characters) |
+| `TICKET_AFTER_MISSES` | `1` | Consecutive unanswered business questions before a ticket is opened |
+| `MAX_MESSAGE_LENGTH` | `400` | Maximum characters in a customer message |
+| `RATE_LIMIT_IP_PER_MINUTE` | `40` | Chat requests per IP |
+| `HYBRID_SEARCH` | `true` | Combine vector search with keyword search |
+
+<details>
+<summary>All settings</summary>
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
 | `EMBEDDING_MODEL` | `text-embedding-3-small` | Document and question vectors |
-| `CHUNK_SIZE` | `500` | Characters per chunk |
-| `CHUNK_OVERLAP` | `100` | Overlap between chunks |
 | `RETRIEVAL_SIMILARITY_FLOOR` | `0.0` | Drops chunks below this cosine similarity |
 | `HISTORY_TURNS` | `6` | Prior messages sent to the router |
-| `HYBRID_SEARCH` | `false` | Also search chunk text and merge with vectors |
-| `NEIGHBOR_EXPANSION` | `false` | Pull in adjacent chunks and diversify the top results |
-| `RERANK_ENABLED` | `false` | Reserved. The reranker is a no-op |
+| `MAX_OUTPUT_TOKENS` | `80` | Cap on short conversational replies |
+| `OFF_TOPIC_BRIEF_AFTER` | `2` | Off-topic turns before redirects shrink to one line |
+| `SCOPE_STRICTNESS` | `0.4` | Higher values send more messages to `out_of_scope` |
+| `OVERVIEW_CHUNKS_PER_DOCUMENT` | `3` | Leading chunks used for overview answers |
+| `TICKET_DEDUPE_SIMILARITY` | `0.0` | Merge similar open tickets when above 0 |
+| `RATE_LIMIT_CONVERSATION_PER_MINUTE` | `12` | Chat requests per conversation |
+| `NEIGHBOR_EXPANSION` | `false` | Include adjacent chunks and diversify the top results |
 
-## Layout
+</details>
+
+## Project structure
 
 ```
-app/api/            HTTP routes: businesses, documents, chat, feedback
-app/services/rag/   Routing, grounded answers, handoff policy
-app/services/       Ingestion, embeddings, vector search
+app/api/            HTTP routes: businesses, documents, chat, tickets, feedback
+app/services/rag/   Routing, conversational replies, grounded answers, handoff policy
+app/services/       Ingestion, embeddings, vector search, ticket notes
 app/db/             SQLModel tables
-app/eval/           Golden-set runner
-app/scripts/        Reindex and candidate export
+app/eval/           Evaluation runner
+app/scripts/        Reindexing, candidate export, document-profile backfill
 migrations/         Alembic revisions
-eval/golden/        Questions and expected behavior
-ui/                 Next.js owner dashboard, chat, and embed widget
+eval/golden/        Golden questions and expected behavior
+ui/                 Next.js dashboard, chat and embed widget
 ```
+
+## Testing and evaluation
+
+Run commands inside the `app` container:
+
+```bash
+docker compose exec -w /code -e PYTHONPATH=/code app pytest
+docker compose exec app python -m app.eval.run --business <business-slug>
+```
+
+The evaluation runs a golden set against the real pipeline and reports behavior accuracy, retrieval hit rate, latency and LLM calls per request. Results are saved so runs can be compared.
+
+## Roadmap
+
+- Reranking of retrieved chunks
+- Streaming responses
+- Email notifications when the team replies to a ticket
+- Per-document chunking presets
 
 ## License
 
-No license file is included yet. All rights reserved until one is added.
+Released under the [MIT License](LICENSE).

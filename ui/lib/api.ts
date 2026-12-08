@@ -12,15 +12,33 @@ export class ApiError extends Error {
   }
 }
 
+export type BusinessVoice = "assistant" | "first_person";
+
 export type Business = {
   id: string;
   name: string;
 };
 
+export type BusinessSettings = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  voice: BusinessVoice;
+};
+
 export type DocumentSummary = {
   id: string;
   filename: string;
+  display_title?: string | null;
+  status?: string;
   created_at: string | null;
+};
+
+export type ChatStarters = {
+  questions: string[];
+  processed_count: number;
+  document_count: number;
 };
 
 export type DocumentUpload = {
@@ -29,6 +47,16 @@ export type DocumentUpload = {
   chunks_created: number;
   chunks_embedded: number;
   status: string;
+  summary?: string | null;
+  topics?: string[];
+};
+
+export type DocumentUploadProgress = {
+  phase: string;
+  detail: string;
+  done?: number;
+  total?: number;
+  chunks?: number;
 };
 
 export type DocumentChunk = {
@@ -65,12 +93,14 @@ export type ChatMode =
   | "out_of_scope"
   | "grounded"
   | "partial"
-  | "handoff";
+  | "handoff"
+  | "clarify";
 
 export type ChatSource = {
   chunk_id: string;
   document_id: string;
   filename?: string;
+  display_title?: string;
   chunk_index?: number;
   similarity?: number;
   page_number?: number | null;
@@ -84,6 +114,12 @@ export type ChatResponse = {
   message_id: string;
   sources: ChatSource[];
   handoff_created: boolean;
+  ticket_created?: boolean;
+  ticket_topic?: string | null;
+  ticket_note?: string | null;
+  has_email?: boolean;
+  show_note?: boolean;
+  offer_email?: boolean;
   ticket_id: string | null;
   handoff_reason: string | null;
 };
@@ -99,6 +135,14 @@ export type HandoffTicket = {
   question: string | null;
   summary: string | null;
   owner_reply: string | null;
+  topic?: string | null;
+  trigger?: string | null;
+  count?: number;
+  first_seen?: string | null;
+  last_seen?: string | null;
+  contact_email?: string | null;
+  admin_reply?: string | null;
+  replied_at?: string | null;
 };
 
 export type TicketMessage = {
@@ -153,6 +197,38 @@ export function listBusinesses(): Promise<Business[]> {
   return request<Business[]>("/business");
 }
 
+export function getBusiness(businessId: string): Promise<BusinessSettings> {
+  return request<BusinessSettings>(`/business/${businessId}`);
+}
+
+export function updateBusiness(
+  businessId: string,
+  patch: { name?: string; voice?: BusinessVoice },
+): Promise<BusinessSettings> {
+  return request<BusinessSettings>(`/business/${businessId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(patch),
+  });
+}
+
+export function updateBusinessVoice(
+  businessId: string,
+  voice: BusinessVoice,
+): Promise<BusinessSettings> {
+  return updateBusiness(businessId, { voice });
+}
+
+export async function deleteBusiness(businessId: string): Promise<void> {
+  const response = await fetch(`${API_URL}/business/${businessId}`, {
+    method: "DELETE",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, await errorMessage(response));
+  }
+}
+
 export function createBusiness(name: string): Promise<Business> {
   return request<Business>("/business", {
     method: "POST",
@@ -165,6 +241,10 @@ export function listDocuments(businessId: string): Promise<DocumentSummary[]> {
   return request<DocumentSummary[]>(`/business/${businessId}/documents`);
 }
 
+export function fetchChatStarters(businessId: string): Promise<ChatStarters> {
+  return request<ChatStarters>(`/business/${businessId}/starters`);
+}
+
 export function uploadDocument(
   businessId: string,
   file: File,
@@ -175,6 +255,74 @@ export function uploadDocument(
     method: "POST",
     body,
   });
+}
+
+export async function streamDocumentUpload(
+  businessId: string,
+  file: File,
+  onProgress: (progress: DocumentUploadProgress) => void,
+): Promise<DocumentUpload> {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${API_URL}/business/${businessId}/documents/stream`, {
+    method: "POST",
+    headers: { Accept: "text/event-stream" },
+    body,
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, await errorMessage(response));
+  }
+  if (!response.body) {
+    throw new ApiError(502, "The upload could not be followed.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let donePayload: DocumentUpload | null = null;
+
+  const apply = (blocks: string[]) => {
+    for (const block of blocks) {
+      const message = parseSseBlock(block);
+      if (!message) continue;
+      let payload: unknown;
+      try {
+        payload = JSON.parse(message.data);
+      } catch {
+        throw new ApiError(502, "The upload could not be followed.");
+      }
+      const record = asRecord(payload);
+      if (message.event === "status" && typeof record.phase === "string") {
+        onProgress({
+          phase: record.phase,
+          detail: typeof record.detail === "string" ? record.detail : "",
+          done: typeof record.done === "number" ? record.done : undefined,
+          total: typeof record.total === "number" ? record.total : undefined,
+          chunks: typeof record.chunks === "number" ? record.chunks : undefined,
+        });
+      } else if (message.event === "error") {
+        const detail = typeof record.detail === "string" ? record.detail : "";
+        throw new ApiError(400, detail || "Could not upload the document");
+      } else if (message.event === "done") {
+        donePayload = payload as DocumentUpload;
+      }
+    }
+  };
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split(/\r?\n\r?\n/);
+    buffer = parts.pop() ?? "";
+    apply(parts);
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) apply([buffer]);
+  if (!donePayload) {
+    throw new ApiError(502, "The upload stopped before it finished.");
+  }
+  return donePayload;
 }
 
 export function listDocumentChunks(businessId: string): Promise<DocumentChunk[]> {
@@ -368,6 +516,21 @@ export function getHandoffTicket(
 ): Promise<HandoffTicketDetail> {
   return request<HandoffTicketDetail>(
     `/business/${businessId}/handoff-tickets/${ticketId}`,
+  );
+}
+
+export function attachConversationEmail(
+  businessId: string,
+  conversationId: string,
+  email: string,
+): Promise<{ conversation_id: string; email: string; updated: number }> {
+  return request(
+    `/business/${businessId}/conversations/${conversationId}/contact`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email }),
+    },
   );
 }
 

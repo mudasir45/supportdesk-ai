@@ -2,10 +2,12 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import type { FeedbackRating } from "@/lib/api";
-import { handoffSummary } from "@/lib/chat-presentation";
+import { waitingOnTeam } from "@/lib/chat-presentation";
 import {
   getServerThreadSnapshot,
   getThreadSnapshot,
+  dismissNote,
+  markContactSaved,
   rateMessage,
   retryMessage,
   sendMessage,
@@ -26,6 +28,8 @@ export function useChatThread(businessId: string): {
   send: (question: string) => void;
   retry: () => void;
   rate: (messageId: string, rating: FeedbackRating) => Promise<void>;
+  saveContact: (turnId: string) => void;
+  dismissNote: (turnId: string) => void;
   newChat: () => void;
 } {
   const thread = useSyncExternalStore(
@@ -34,7 +38,7 @@ export function useChatThread(businessId: string): {
     getServerThreadSnapshot,
   );
   const hydrated = useSyncExternalStore(subscribeHydrated, () => true, () => false);
-  const waitingOnTeam = Boolean(handoffSummary(thread.turns));
+  const poll = waitingOnTeam(thread.turns);
 
   useEffect(() => {
     if (!hydrated || !thread.conversationId) return;
@@ -42,7 +46,7 @@ export function useChatThread(businessId: string): {
   }, [businessId, hydrated, thread.conversationId]);
 
   useEffect(() => {
-    if (!hydrated || !thread.conversationId || !waitingOnTeam || thread.sending) return;
+    if (!hydrated || !thread.conversationId || !poll || thread.sending) return;
 
     const tick = () => {
       if (document.visibilityState === "hidden") return;
@@ -56,7 +60,7 @@ export function useChatThread(businessId: string): {
       window.removeEventListener("focus", tick);
       document.removeEventListener("visibilitychange", tick);
     };
-  }, [businessId, hydrated, thread.conversationId, thread.sending, waitingOnTeam]);
+  }, [businessId, hydrated, thread.conversationId, thread.sending, poll]);
 
   return {
     thread,
@@ -67,6 +71,8 @@ export function useChatThread(businessId: string): {
     retry: () => retryMessage(businessId),
     rate: (messageId: string, rating: FeedbackRating) =>
       rateMessage(businessId, messageId, rating),
+    saveContact: (turnId: string) => markContactSaved(businessId, turnId),
+    dismissNote: (turnId: string) => dismissNote(businessId, turnId),
     newChat: () => startNewChat(businessId),
   };
 }

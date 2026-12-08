@@ -2,12 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { listBusinesses, type Business } from "@/lib/api";
-import { handoffSummary, hasTeamReply } from "@/lib/chat-presentation";
 import { starterPrompts } from "@/lib/starters";
-import { useBusinessDocuments } from "@/hooks/use-business-documents";
+import { useChatHints } from "@/hooks/use-chat-hints";
 import { useChatThread } from "@/hooks/use-chat-thread";
 import { Composer } from "@/components/chat/composer";
-import { HandoffNote } from "@/components/chat/handoff-note";
 import { MessageList } from "@/components/chat/message-list";
 import { ThreadHeader } from "@/components/chat/thread-header";
 
@@ -28,9 +26,9 @@ function emptyBlurb(
   count: number,
 ): string {
   if (status === "ready" && count === 0) {
-    return `${businessName} has no documents yet. You can still ask, and a person can follow up.`;
+    return `Ask about ${businessName}. Nothing is uploaded yet, so answers may be limited.`;
   }
-  return `Answers come from the documents for ${businessName}. A citation marks the passage that was used.`;
+  return `Ask about ${businessName} — or anything you need clarified.`;
 }
 
 export function ChatThread({
@@ -41,6 +39,7 @@ export function ChatThread({
   switchName,
   onConfirmSwitch,
   onCancelSwitch,
+  hideDocumentLine = false,
 }: {
   businessId: string;
   businessName?: string;
@@ -49,9 +48,10 @@ export function ChatThread({
   switchName?: string | null;
   onConfirmSwitch?: () => void;
   onCancelSwitch?: () => void;
+  hideDocumentLine?: boolean;
 }) {
   const chat = useChatThread(businessId);
-  const documents = useBusinessDocuments(businessId);
+  const hints = useChatHints(businessId);
   const [fetchedName, setFetchedName] = useState<{ id: string; name: string } | null>(null);
   const [confirmNew, setConfirmNew] = useState(false);
   const [pin, setPin] = useState(0);
@@ -76,12 +76,11 @@ export function ChatThread({
   }, [businessId, businessName]);
 
   const name = businessName || (fetchedName?.id === businessId ? fetchedName.name : "") || "Chat";
-  const filenames = documents.status === "ready" ? documents.filenames : [];
   const prompts =
-    documents.status === "loading" ? [] : starterPrompts(name, filenames);
-  const handoff = handoffSummary(chat.thread.turns);
-  const teamReplied = hasTeamReply(chat.thread.turns);
-  const count = documents.status === "ready" ? documents.filenames.length : 0;
+    hints.status === "ready" && hints.processedCount > 0
+      ? starterPrompts(hints.questions)
+      : [];
+  const count = hints.status === "ready" ? hints.documentCount : 0;
 
   function send(question: string) {
     setConfirmNew(false);
@@ -95,7 +94,7 @@ export function ChatThread({
         businessName={name}
         businesses={businesses}
         businessId={businessId}
-        documentLine={documentLine(documents.status, count)}
+        documentLine={documentLine(hints.status, count)}
         onBusinessChange={onBusinessChange}
         canStartNew={chat.thread.turns.length > 0 || chat.thread.sending}
         confirmNew={confirmNew}
@@ -110,6 +109,7 @@ export function ChatThread({
         switchName={switchName ?? null}
         onCancelSwitch={onCancelSwitch}
         onConfirmSwitch={onConfirmSwitch}
+        hideDocumentLine={hideDocumentLine}
       />
       <MessageList
         turns={chat.thread.turns}
@@ -117,10 +117,14 @@ export function ChatThread({
         hydrated={chat.hydrated}
         pin={pin}
         businessName={name}
-        blurb={emptyBlurb(name, documents.status, count)}
+        blurb={emptyBlurb(name, hints.status, hints.status === "ready" ? hints.processedCount : count)}
         prompts={prompts}
         onPrompt={send}
         onRate={chat.rate}
+        businessId={businessId}
+        conversationId={chat.thread.conversationId}
+        onContactSaved={chat.saveContact}
+        onDismissNote={chat.dismissNote}
       />
       {chat.thread.error ? (
         <div role="alert" className="px-4 pt-3">
@@ -140,9 +144,6 @@ export function ChatThread({
             ) : null}
           </div>
         </div>
-      ) : null}
-      {handoff ? (
-        <HandoffNote ticketId={handoff.ticketId} teamReplied={teamReplied} />
       ) : null}
       <Composer sending={chat.thread.sending} onSend={send} />
     </div>
