@@ -17,45 +17,46 @@ const tabs: { id: Tab; label: string }[] = [
 
 export function BusinessDashboard({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const [name, setName] = useState<string | null>(null);
-  const [missing, setMissing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState<{
+    id: string;
+    name: string | null;
+    missing: boolean;
+    error: string | null;
+  } | null>(null);
   const [tab, setTab] = useState<Tab>("documents");
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setMissing(false);
     listBusinesses()
       .then((businesses) => {
         if (cancelled) return;
         const match = businesses.find((business) => business.id === id);
-        setName(match?.name ?? null);
-        setMissing(!match);
+        setLoaded({ id, name: match?.name ?? null, missing: !match, error: null });
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        setError(err instanceof ApiError ? err.message : "Could not load this business");
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        setLoaded({
+          id,
+          name: null,
+          missing: false,
+          error: err instanceof ApiError ? err.message : "Could not load this business",
+        });
       });
     return () => {
       cancelled = true;
     };
   }, [id]);
 
-  if (loading) return <p className="text-sm text-muted">Loading business…</p>;
-  if (error) {
+  const current = loaded?.id === id ? loaded : null;
+  if (!current) return <p className="text-sm text-muted">Loading business…</p>;
+  if (current.error) {
     return (
       <p role="alert" className="text-sm text-danger">
-        {error}
+        {current.error}
       </p>
     );
   }
-  if (missing) {
+  if (current.missing) {
     return (
       <div className="space-y-3">
         <p className="text-sm">This business was not found.</p>
@@ -71,7 +72,7 @@ export function BusinessDashboard({ params }: { params: Promise<{ id: string }> 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">Business</p>
-          <h1 className="text-2xl font-semibold">{name}</h1>
+          <h1 className="text-2xl font-semibold">{current.name}</h1>
         </div>
         <Link href={`/chat?business=${id}`} className="text-sm text-accent">
           Open customer chat

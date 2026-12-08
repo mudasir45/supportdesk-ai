@@ -13,16 +13,20 @@ import { formatTimestamp, handoffReasonLabel } from "@/lib/format";
 export function TicketsPanel({ businessId }: { businessId: string }) {
   const [status, setStatus] = useState<HandoffStatus>("open");
   const [tickets, setTickets] = useState<HandoffTicket[]>([]);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const requestKey = `${businessId}:${status}`;
   const [error, setError] = useState<string | null>(null);
   const [closingId, setClosingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
-      setTickets(await listHandoffTickets(businessId, status));
+      const rows = await listHandoffTickets(businessId, status);
+      setTickets(rows);
+      setLoadedKey(`${businessId}:${status}`);
+      setError(null);
     } catch (err) {
+      setLoadedKey(`${businessId}:${status}`);
       setError(err instanceof ApiError ? err.message : "Could not load tickets");
     } finally {
       setLoading(false);
@@ -30,8 +34,26 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
   }, [businessId, status]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    listHandoffTickets(businessId, status)
+      .then((rows) => {
+        if (cancelled) return;
+        setTickets(rows);
+        setLoadedKey(`${businessId}:${status}`);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setLoadedKey(`${businessId}:${status}`);
+        setError(err instanceof ApiError ? err.message : "Could not load tickets");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, status]);
 
   async function close(ticketId: string) {
     setClosingId(ticketId);
@@ -73,11 +95,13 @@ export function TicketsPanel({ businessId }: { businessId: string }) {
           {error}
         </p>
       ) : null}
-      {loading ? <p className="text-sm text-muted">Loading tickets…</p> : null}
-      {!loading && !error && tickets.length === 0 ? (
+      {loadedKey !== requestKey || loading ? (
+        <p className="text-sm text-muted">Loading tickets…</p>
+      ) : null}
+      {loadedKey === requestKey && !loading && !error && tickets.length === 0 ? (
         <p className="text-sm text-muted">No {status} tickets.</p>
       ) : null}
-      {tickets.length > 0 ? (
+      {loadedKey === requestKey && !loading && tickets.length > 0 ? (
         <ul className="divide-y divide-line border border-line bg-surface">
           {tickets.map((ticket) => (
             <li key={ticket.ticket_id} className="space-y-2 px-4 py-3 text-sm">

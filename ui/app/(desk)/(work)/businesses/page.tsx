@@ -12,9 +12,10 @@ export default function BusinessesPage() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setError(null);
     try {
-      setBusinesses(await listBusinesses());
+      const rows = await listBusinesses();
+      setBusinesses(rows);
+      setError(null);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not load businesses");
     } finally {
@@ -23,8 +24,24 @@ export default function BusinessesPage() {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    listBusinesses()
+      .then((rows) => {
+        if (cancelled) return;
+        setBusinesses(rows);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setError(err instanceof ApiError ? err.message : "Could not load businesses");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -13,6 +13,7 @@ import { documentState, formatTimestamp } from "@/lib/format";
 
 export function DocumentsPanel({ businessId }: { businessId: string }) {
   const [documents, setDocuments] = useState<DocumentWithStats[]>([]);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -22,11 +23,13 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
   const [retryingId, setRetryingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
-      setDocuments(await listDocumentsWithStats(businessId));
+      const rows = await listDocumentsWithStats(businessId);
+      setDocuments(rows);
+      setLoadedFor(businessId);
+      setError(null);
     } catch (err) {
+      setLoadedFor(businessId);
       setError(err instanceof ApiError ? err.message : "Could not load documents");
     } finally {
       setLoading(false);
@@ -34,8 +37,26 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
   }, [businessId]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let cancelled = false;
+    listDocumentsWithStats(businessId)
+      .then((rows) => {
+        if (cancelled) return;
+        setDocuments(rows);
+        setLoadedFor(businessId);
+        setError(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setLoadedFor(businessId);
+        setError(err instanceof ApiError ? err.message : "Could not load documents");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId]);
 
   async function onUpload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,6 +69,7 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
       setUploadResult(result);
       setFile(null);
       setFileKey((current) => current + 1);
+      setLoading(true);
       await load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not upload the document");
@@ -61,6 +83,7 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
     setError(null);
     try {
       await embedDocument(businessId, documentId);
+      setLoading(true);
       await load();
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not embed the document");
@@ -101,11 +124,13 @@ export function DocumentsPanel({ businessId }: { businessId: string }) {
           {error}
         </p>
       ) : null}
-      {loading ? <p className="text-sm text-muted">Loading documents…</p> : null}
-      {!loading && !error && documents.length === 0 ? (
+      {loadedFor !== businessId || loading ? (
+        <p className="text-sm text-muted">Loading documents…</p>
+      ) : null}
+      {loadedFor === businessId && !loading && !error && documents.length === 0 ? (
         <p className="text-sm text-muted">No documents yet.</p>
       ) : null}
-      {documents.length > 0 ? (
+      {loadedFor === businessId && !loading && documents.length > 0 ? (
         <div className="overflow-x-auto border border-line bg-surface">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <thead className="border-b border-line text-muted">

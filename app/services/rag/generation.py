@@ -1,8 +1,10 @@
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from app.core.config import settings
 from app.services.embeddings import get_client
+from app.services.rag.answer_stream import GroundedDeltaParser
 from app.services.rag.schemas import Answerability, GenerationResult
 from app.services.retrieval import RetrievedChunk
 
@@ -117,3 +119,73 @@ def generate_decline_reply(business_name: str, question: str) -> str:
         store=False,
     )
     return response.output_text.strip()
+
+
+def _text_delta(event: object) -> str:
+    if getattr(event, "type", "") != "response.output_text.delta":
+        return ""
+    delta = getattr(event, "delta", "")
+    return delta if isinstance(delta, str) else ""
+
+
+def stream_grounded_answer(
+    question: str,
+    results: list[RetrievedChunk],
+    outcome: list[GroundedAnswer],
+) -> Iterator[str]:
+    """Yield the answer field as the model writes it. Appends one GroundedAnswer."""
+    prompt = f"""Context:
+{build_context(results)}
+
+Customer question:
+{question.strip()}"""
+    parser = GroundedDeltaParser()
+    parsed: GenerationResult | None = None
+    try:
+        with get_client().responses.stream(
+            model=settings.chat_model,
+            instructions=GROUNDED_INSTRUCTIONS,
+            input=prompt,
+            text_format=GenerationResult,
+            store=False,
+        ) as stream:
+            for event in stream:
+                piece = parser.push(_text_delta(event))
+                if piece:
+                    yield piece
+            parsed = stream.get_final_response().output_parsed
+    except Exception:
+        outcome.append(grounded_from_parsed(None, len(results)))
+        if parser.emitted:
+            return
+        raise
+    outcome.append(grounded_from_parsed(parsed, len(results)))
+
+
+def stream_decline_reply(
+    business_name: str,
+    question: str,
+    outcome: list[str],
+) -> Iterator[str]:
+    """Yield the decline as the model writes it. Appends the finished text."""
+    chunks: list[str] = []
+    try:
+        with get_client().responses.stream(
+            model=settings.chat_model,
+            instructions=DECLINE_INSTRUCTIONS,
+            input=f"Business: {business_name}\nCustomer: {question.strip()}",
+            store=False,
+        ) as stream:
+            for event in stream:
+                piece = _text_delta(event)
+                if piece:
+                    chunks.append(piece)
+                    yield piece
+            text = stream.get_final_response().output_text.strip()
+    except Exception:
+        text = "".join(chunks).strip()
+        outcome.append(text)
+        if text:
+            return
+        raise
+    outcome.append(text)

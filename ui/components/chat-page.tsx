@@ -1,18 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ApiError, listBusinesses, type Business } from "@/lib/api";
+import { peekThread } from "@/lib/chat-session";
 import { ChatThread } from "@/components/chat-thread";
 
 export function ChatPage() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const requested = searchParams.get("business");
   const [businesses, setBusinesses] = useState<Business[]>([]);
-  const [businessId, setBusinessId] = useState<string>("");
+  const [businessId, setBusinessId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [pendingId, setPendingId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,6 +26,7 @@ export function ChatPage() {
         setBusinesses(rows);
         const match = rows.find((business) => business.id === requested);
         setBusinessId(match?.id ?? rows[0]?.id ?? "");
+        setError(null);
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -33,50 +38,77 @@ export function ChatPage() {
     return () => {
       cancelled = true;
     };
-  }, [requested]);
+  }, [requested, attempt]);
 
-  return (
-    <div className="max-w-3xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-semibold">Customer chat</h1>
-        <p className="mt-1 text-sm text-muted">
-          Answers come from the selected business&apos;s documents.
-        </p>
-      </div>
-      {loading ? <p className="text-sm text-muted">Loading businesses…</p> : null}
-      {error ? (
+  useEffect(() => {
+    if (!businessId || requested === businessId) return;
+    router.replace(`/chat?business=${encodeURIComponent(businessId)}`, { scroll: false });
+  }, [businessId, requested, router]);
+
+  function applyBusiness(nextId: string) {
+    setPendingId(null);
+    setBusinessId(nextId);
+  }
+
+  function requestSwitch(nextId: string) {
+    if (nextId === businessId) return;
+    const current = peekThread(businessId);
+    if (current.turns.length === 0 && !current.sending) {
+      applyBusiness(nextId);
+      return;
+    }
+    setPendingId(nextId);
+  }
+
+  if (loading) {
+    return <p className="px-6 py-8 text-sm text-muted">Loading businesses…</p>;
+  }
+  if (error) {
+    return (
+      <div className="px-6 py-8">
         <p role="alert" className="text-sm text-danger">
           {error}
         </p>
-      ) : null}
-      {!loading && !error && businesses.length === 0 ? (
-        <p className="text-sm">
-          No businesses yet.{" "}
-          <Link href="/businesses" className="text-accent">
-            Create one
-          </Link>
-          .
-        </p>
-      ) : null}
-      {businesses.length > 0 ? (
-        <>
-          <label className="block text-sm">
-            Business
-            <select
-              value={businessId}
-              onChange={(event) => setBusinessId(event.target.value)}
-              className="mt-1 block w-full border border-line bg-surface px-3 py-2"
-            >
-              {businesses.map((business) => (
-                <option key={business.id} value={business.id}>
-                  {business.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          {businessId ? <ChatThread businessId={businessId} /> : null}
-        </>
-      ) : null}
-    </div>
+        <button
+          type="button"
+          onClick={() => {
+            setLoading(true);
+            setAttempt((value) => value + 1);
+          }}
+          className="mt-3 h-10 rounded-full bg-accent px-3.5 text-sm font-medium text-white"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+  if (businesses.length === 0) {
+    return (
+      <p className="px-6 py-8 text-sm">
+        No businesses yet.{" "}
+        <Link href="/businesses" className="text-accent">
+          Create one
+        </Link>
+        .
+      </p>
+    );
+  }
+
+  const selected = businesses.find((business) => business.id === businessId);
+  const pending = businesses.find((business) => business.id === pendingId);
+
+  return (
+    <ChatThread
+      key={businessId}
+      businessId={businessId}
+      businessName={selected?.name ?? ""}
+      businesses={businesses}
+      onBusinessChange={requestSwitch}
+      switchName={pending?.name ?? null}
+      onCancelSwitch={() => setPendingId(null)}
+      onConfirmSwitch={() => {
+        if (pendingId) applyBusiness(pendingId);
+      }}
+    />
   );
 }

@@ -5,5 +5,9 @@ import { ChatThread } from "@/components/chat-thread";
 
 export function EmbedChat({ params }: { params: Promise<{ businessId: string }> }) {
   const { businessId } = use(params);
-  return <ChatThread businessId={businessId} compact />;
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <ChatThread businessId={businessId} />
+    </div>
+  );
 }

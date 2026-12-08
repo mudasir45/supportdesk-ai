@@ -70,9 +70,11 @@ export type ChatMode =
 export type ChatSource = {
   chunk_id: string;
   document_id: string;
-  filename: string;
-  chunk_index: number;
-  similarity: number;
+  filename?: string;
+  chunk_index?: number;
+  similarity?: number;
+  page_number?: number | null;
+  section_path?: string | null;
 };
 
 export type ChatResponse = {
@@ -208,6 +210,113 @@ export function searchChunks(
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({ question, top_k: topK }),
   });
+}
+
+type ChatStreamHandlers = {
+  onStatus: (phase: string) => void;
+  onDelta: (text: string) => void;
+  onReplace: (text: string) => void;
+};
+
+type SseMessage = { event: string; data: string };
+
+function parseSseBlock(block: string): SseMessage | null {
+  let event = "message";
+  const data: string[] = [];
+  for (const line of block.split(/\r?\n/)) {
+    if (!line || line.startsWith(":")) continue;
+    if (line.startsWith("event:")) {
+      event = line.slice(6).trim();
+    } else if (line.startsWith("data:")) {
+      data.push(line.slice(5).replace(/^ /, ""));
+    }
+  }
+  if (data.length === 0) return null;
+  return { event, data: data.join("\n") };
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+export async function streamChat(
+  businessId: string,
+  question: string,
+  handlers: ChatStreamHandlers,
+  conversationId?: string,
+  signal?: AbortSignal,
+): Promise<ChatResponse> {
+  const response = await fetch(`${API_URL}/business/${businessId}/chat/stream`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+    body: JSON.stringify({
+      question,
+      conversation_id: conversationId ?? null,
+    }),
+    signal,
+  });
+  if (!response.ok) {
+    throw new ApiError(response.status, await errorMessage(response));
+  }
+  if (!response.body) {
+    throw new ApiError(502, "The assistant could not finish that answer.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let donePayload: ChatResponse | null = null;
+
+  const apply = (blocks: string[]) => {
+    let delta = "";
+    const flush = () => {
+      if (!delta) return;
+      handlers.onDelta(delta);
+      delta = "";
+    };
+    for (const block of blocks) {
+      const message = parseSseBlock(block);
+      if (!message) continue;
+      let payload: unknown;
+      try {
+        payload = JSON.parse(message.data);
+      } catch {
+        throw new ApiError(502, "The assistant could not finish that answer.");
+      }
+      const record = asRecord(payload);
+      if (message.event === "delta") {
+        if (typeof record.text === "string") delta += record.text;
+        continue;
+      }
+      flush();
+      if (message.event === "status" && typeof record.phase === "string") {
+        handlers.onStatus(record.phase);
+      } else if (message.event === "replace" && typeof record.text === "string") {
+        handlers.onReplace(record.text);
+      } else if (message.event === "error") {
+        const detail = typeof record.detail === "string" ? record.detail : "";
+        throw new ApiError(502, detail || "The assistant could not finish that answer.");
+      } else if (message.event === "done") {
+        donePayload = payload as ChatResponse;
+      }
+    }
+    flush();
+  };
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const blocks = buffer.split(/\r?\n\r?\n/);
+    buffer = blocks.pop() ?? "";
+    apply(blocks);
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) apply([buffer]);
+  if (!donePayload) {
+    throw new ApiError(502, "The reply stopped before it finished.");
+  }
+  return donePayload;
 }
 
 export function sendChat(
