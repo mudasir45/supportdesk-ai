@@ -28,8 +28,11 @@ docker-compose.yml
 .dockerignore
 
 # Frontend install and build output (the UI image builds from ./ui)
+node_modules
+.pnpm-store
 ui/node_modules
 ui/.next
+scratch
 
 # OS generated files
 .DS_Store
